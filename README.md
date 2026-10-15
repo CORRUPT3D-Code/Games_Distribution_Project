@@ -1,6 +1,18 @@
 # SQA Project
 
-## Usage
+## Frontend Usage
+
+...
+
+## Frontend Development
+
+### Testing
+
+Compiling and running tests requires [`fd`](https://github.com/sharkdp/fd#installation) and [`make`](https://www.gnu.org/software/make/).
+
+After installing it, run `make`.
+
+## Backend Usage
 
 ### Run using uv
 
@@ -14,7 +26,7 @@ uv run sqa server start
 
 Once the server is up, open http://localhost in your browser.
 
-## Development
+## Backend Development
 
 ### Setup
 
