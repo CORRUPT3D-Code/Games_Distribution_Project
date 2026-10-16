@@ -49,6 +49,22 @@ void listAvailableGames(const std::vector<Game>& availableGames) {
 void displayActiveAccounts(const Users& currentUser, const std::vector<Users*>& accounts) {
 }
 
+// Admin only: deletes the specified user.
+void deleteUser(Users& user, std::vector<std::string>& dailyTransactions) {
+}
+
+// Refunds the specified amount of credit to the specified user.
+void refundUser(Users& user, float credit, std::vector<std::string>& dailyTransactions) {
+}
+
+// Adds the specified amount of credit to the specified user.
+void addCreditUser(Users& user, float credit, std::vector<std::string>& dailyTransactions) {
+    // Check if user is an admin.
+}
+
+bool userExists(Users& user) {
+}
+
 // Returns the account with the given username, or nullptr if not found
 Users* findUser(const std::vector<Users*>& accounts, const std::string& username) {
     return nullptr;
@@ -76,5 +92,20 @@ std::string formatSellTransaction(const Game& game) {
 
 // Builds the daily transaction line for a buy (code 04)
 std::string formatBuyTransaction(const Game& game, const Users& buyer) {
+    return "";
+}
+
+// Builds the daily transaction line for a delete (code 02)
+std::string formatDeleteTransaction(const Users& user) {
+    return "";
+}
+
+// Builds the daily transaction line for a delete (code 05)
+std::string formatRefunditTransaction(float credit, const Users& user) {
+    return "";
+}
+
+// Builds the daily transaction line for a delete (code 06)
+std::string formatAddCreditTransaction(float credit, const Users& user) {
     return "";
 }
