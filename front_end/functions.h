@@ -25,6 +25,18 @@ const double MAX_GAME_PRICE = 999.99;
 const std::string SELL_TRANSACTION_CODE = "03";
 const std::string BUY_TRANSACTION_CODE = "04";
 
+// Prompts the user to enter and submit account information and login into an account.
+void userLogin() {
+}
+
+// Asks the user if they want to logout of the current session, and prints the daily transaction file upon logout.
+void userLogout() {
+}
+
+// Asks the user if they want to create a new account, then asks the user to submit required information for an account.
+void createUser() {
+}
+
 // Asks for a game name and price, then puts the game up for sale
 void sellGame(Users& seller, std::vector<Game>& availableGames, std::vector<std::string>& dailyTransactions) {
 }
