@@ -26,5 +26,12 @@ int main()
     availableGames[2] = *game3;
 
     listAvailableGames(availableGames);
+
+    cout << formatSellTransaction(game1);
+    cout << formatBuyTransaction(game2, NULL);
+    cout << formatDeleteTransaction(NULL);
+    cout << formatRefundCreditTransaction(game1->price, NULL);
+    cout << formatAddCreditTransaction(game1->price, NULL);
+
     return 0;
 }
