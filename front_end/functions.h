@@ -66,11 +66,11 @@ void deleteUser(Users& user, std::vector<std::string>& dailyTransactions) {
 }
 
 // Refunds the specified amount of credit to the specified user.
-void refundUser(Users& user, float credit, std::vector<std::string>& dailyTransactions) {
+void refundUser(Users& user, double credit, std::vector<std::string>& dailyTransactions) {
 }
 
 // Adds the specified amount of credit to the specified user.
-void addCreditUser(Users& user, float credit, std::vector<std::string>& dailyTransactions) {
+void addCreditUser(Users& user, double credit, std::vector<std::string>& dailyTransactions) {
     // Check if user is an admin.
 }
 
@@ -112,12 +112,12 @@ std::string formatDeleteTransaction(const Users& user) {
     return "";
 }
 
-// Builds the daily transaction line for a delete (code 05)
-std::string formatRefunditTransaction(float credit, const Users& user) {
+// Builds the daily transaction line for a credit refund (code 05)
+std::string formatRefundCreditTransaction(double credit, const Users& user) {
     return "";
 }
 
-// Builds the daily transaction line for a delete (code 06)
-std::string formatAddCreditTransaction(float credit, const Users& user) {
+// Builds the daily transaction line for a credit add (code 06)
+std::string formatAddCreditTransaction(double credit, const Users& user) {
     return "";
 }
