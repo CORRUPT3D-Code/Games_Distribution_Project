@@ -5,7 +5,7 @@
 int main()
 {
     // Sample games until the available games file is read at login
-    std::vector<Game> availableGames(3);
+    vector<Game> availableGames(3);
     Game* game1 = new Game();
     game1->name = "Space Raiders";
     game1->sellerUsername = "seller_sam";
@@ -27,11 +27,36 @@ int main()
 
     listAvailableGames(availableGames);
 
-    cout << formatSellTransaction(game1);
-    cout << formatBuyTransaction(game2, NULL);
-    cout << formatDeleteTransaction(NULL);
-    cout << formatRefundCreditTransaction(game1->price, NULL);
-    cout << formatAddCreditTransaction(game1->price, NULL);
+    StandardBuyer* buyer = new StandardBuyer();
+    buyer->name = "meow_meow_17";
+    buyer->email = "ilovecats@mail.com";
+    buyer->password = "bag3lf1ed_p3pp3rs_5";
+    buyer->credit = 0.0;
+    buyer->gameCollection = availableGames;
+
+    StandardSeller* seller = new StandardSeller();
+    seller->name = "woof_woof_19";
+    seller->email = "ilovedogs@mail.com";
+    seller->password = "p1ckl3lf1ed_oN10n$_7";
+    seller->credit = 0.0;
+    seller->gameCollection = availableGames;
+
+    RegularUser* user = new RegularUser();
+    std::string name, email, password;
+    setUserName(name);
+    setUserEmail(email);
+    setUserPassword(password);
+    user->name = name;
+    user->email = email;
+    user->password = password;
+    user->credit = 0.0;
+    user->gameCollection = availableGames;
+
+    cout << formatSellTransaction(*game1, *buyer, *seller) << endl;
+    cout << formatBuyTransaction(*game2, *buyer, *seller) << endl;
+    cout << formatDeleteTransaction(*user) << endl;
+    cout << formatRefundCreditTransaction(game1->price, *buyer) << endl;
+    cout << formatAddCreditTransaction(game1->price, *user) << endl;
 
     return 0;
 }
