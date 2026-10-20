@@ -1,6 +1,6 @@
-#include "classes.h"
 #include "functions.h"
 #include <iostream>
+#include "classes.h"
 
 int main()
 {
@@ -43,20 +43,14 @@ int main()
 
     RegularUser* user = new RegularUser();
     std::string name, email, password;
-    setUserName(name);
-    setUserEmail(email);
-    setUserPassword(password);
-    user->name = name;
-    user->email = email;
-    user->password = password;
     user->credit = 0.0;
     user->gameCollection = availableGames;
 
-    cout << formatSellTransaction(*game1, *buyer, *seller) << endl;
-    cout << formatBuyTransaction(*game2, *buyer, *seller) << endl;
-    cout << formatDeleteTransaction(*user) << endl;
-    cout << formatRefundCreditTransaction(game1->price, *buyer) << endl;
-    cout << formatAddCreditTransaction(game1->price, *user) << endl;
+    cout << formatSellTransaction(game1, buyer, seller) << endl;
+    cout << formatBuyTransaction(game2, buyer, seller) << endl;
+    cout << formatDeleteTransaction(user) << endl;
+    cout << formatRefundCreditTransaction(game1->price, buyer) << endl;
+    cout << formatAddCreditTransaction(game1->price, user) << endl;
 
     return 0;
 }

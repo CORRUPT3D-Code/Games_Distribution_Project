@@ -39,43 +39,44 @@ void createUser() {
 }
 
 // Asks for a game name and price, then puts the game up for sale
-void sellGame(Users& seller, vector<Game>& availableGames, vector<string>& dailyTransactions) {
+void sellGame(Users* seller, vector<Game>& availableGames, vector<string>& dailyTransactions) {
 }
 
 // Asks for a game name and seller, then buys the game for the current user
-void buyGame(Users& buyer, vector<Users*>& accounts, vector<Game>& availableGames, vector<string>& dailyTransactions) {
+void buyGame(Users* buyer, vector<Users*>& accounts, vector<Game>& availableGames, vector<string>& dailyTransactions) {
 }
 
 // Prints every game available for purchase
-void listAvailableGames(const std::vector<Game>& availableGames) {
+void listAvailableGames(vector<Game>& availableGames) {
     cout << "Games available for purchase:\n";
     for (const Game& game : availableGames) {
         if (game.listedThisSession) {
             continue;   // new games aren't for sale until the next session
         }
         cout << game.name << " - sold by " << game.sellerUsername << " - $"
-                  << std::fixed << std::setprecision(2) << game.price << "\n";
+                  << fixed << setprecision(2) << game.price << "\n";
     }
 }
 
 // Admin only: prints every active account with its type and credit
-void displayActiveAccounts(const Users& currentUser, const vector<Users*>& accounts) {
+void displayActiveAccounts(const Users* currentUser, const vector<Users*>& accounts) {
 }
 
 // Admin only: deletes the specified user.
-void deleteUser(Users& user, vector<string>& dailyTransactions) {
+void deleteUser(Users* user, vector<string>& dailyTransactions) {
 }
 
 // Refunds the specified amount of credit to the specified user.
-void refundUser(Users& user, double credit, vector<string>& dailyTransactions) {
+void refundUser(Users* user, double credit, vector<string>& dailyTransactions) {
 }
 
 // Adds the specified amount of credit to the specified user.
-void addCreditUser(Users& user, double credit, vector<string>& dailyTransactions) {
+void addCreditUser(Users* user, double credit, vector<string>& dailyTransactions) {
     // Check if user is an admin.
 }
 
-bool userExists(Users& user) {
+bool userExists(Users* user) {
+    return true;
 }
 
 // Returns the account with the given username, or nullptr if not found
@@ -99,26 +100,26 @@ bool parseGamePrice(const string& priceText, double& price) {
 }
 
 // Builds the daily transaction line for a sell (code 03)
-string formatSellTransaction(const Game& game, const Users& buyer, const Users& seller) {
-    return "User %s has sold %s to %s", seller.name, game.name, buyer.name;
+string formatSellTransaction(const Game* game, const Users* buyer, const Users* seller) {
+    return "User %s has sold %s to %s", seller->name, game->name, buyer->name;
 }
 
 // Builds the daily transaction line for a buy (code 04)
-string formatBuyTransaction(const Game& game, const Users& buyer, const Users& seller) {
-    return "User %s has bought %s from %s", buyer.name, game.name, seller.name;
+string formatBuyTransaction(const Game* game, const Users* buyer, const Users* seller) {
+    return "User %s has bought %s from %s", buyer->name, game->name, seller->name;
 }
 
 // Builds the daily transaction line for a delete (code 02)
-string formatDeleteTransaction(const Users& user) {
-    return "User %s has been deleted.", user.name;
+string formatDeleteTransaction(const Users* user) {
+    return "User %s has been deleted.", user->name;
 }
 
 // Builds the daily transaction line for a credit refund (code 05)
-string formatRefundCreditTransaction(double credit, const Users& user) {
-    return "Credit amount %d has been refunded to %s's account", credit, user.name;
+string formatRefundCreditTransaction(double credit, const Users* user) {
+    return "Credit amount %d has been refunded to %s's account", credit, user->name;
 }
 
 // Builds the daily transaction line for a credit add (code 06)
-string formatAddCreditTransaction(double credit, const Users& user) {
-    return "Credit amount %d has been added to %s's account", credit, user.name;
+string formatAddCreditTransaction(double credit, const Users* user) {
+    return "Credit amount %d has been added to %s's account", credit, user->name;
 }
