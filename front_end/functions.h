@@ -101,25 +101,25 @@ bool parseGamePrice(const string& priceText, double& price) {
 
 // Builds the daily transaction line for a sell (code 03)
 string formatSellTransaction(const Game* game, const Users* buyer, const Users* seller) {
-    return "User %s has sold %s to %s", seller->name, game->name, buyer->name;
+    return "User " + seller->name + " has sold " + game->name + " to " + buyer->name;
 }
 
 // Builds the daily transaction line for a buy (code 04)
 string formatBuyTransaction(const Game* game, const Users* buyer, const Users* seller) {
-    return "User %s has bought %s from %s", buyer->name, game->name, seller->name;
+    return "User " + buyer->name + " has bought " + game->name + " from " + seller->name;
 }
 
 // Builds the daily transaction line for a delete (code 02)
 string formatDeleteTransaction(const Users* user) {
-    return "User %s has been deleted.", user->name;
+    return "User " + user->name + " has been deleted.";
 }
 
 // Builds the daily transaction line for a credit refund (code 05)
 string formatRefundCreditTransaction(double credit, const Users* user) {
-    return "Credit amount %d has been refunded to %s's account", credit, user->name;
+    return "Credit amount " + to_string(credit) + " has been refunded to " + user->name + "'s account";
 }
 
 // Builds the daily transaction line for a credit add (code 06)
 string formatAddCreditTransaction(double credit, const Users* user) {
-    return "Credit amount %d has been added to %s's account", credit, user->name;
+    return "Credit amount " + to_string(credit) + " has been added to " + user->name + "'s account";
 }
