@@ -1,7 +1,7 @@
 # Adapted From:
 # Answer: https://stackoverflow.com/a/64068109
 # User: https://stackoverflow.com/users/11222693/jmon12
-MAKEFILE_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
+MAKEFILE_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
 
 # Adapted From:
 # Answer: https://stackoverflow.com/a/589300
@@ -10,8 +10,7 @@ SHELL := /usr/bin/env bash
 
 .DEFAULT_GOAL := test
 compile:
-# 	fdfind . -e cpp $(MAKEFILE_DIR) -x gcc {} -o {.}.out 
-	echo $(MAKEFILE_DIR)
+	fdfind . -e cpp "$$(dirname "$(MAKEFILE_PATH)")" -x gcc {} -o {.}.out 2>&1 | tee result.txt
 
 test: compile
 	:
