@@ -10,7 +10,7 @@ SHELL := /usr/bin/env bash
 
 .DEFAULT_GOAL := test
 compile:
-	fdfind . -e cpp "$$(dirname "$(MAKEFILE_PATH)")" -x gcc {} -o {.}.out 2>&1 | tee result.txt
+	fdfind . -e cpp "$$(dirname "$(MAKEFILE_PATH)")" -x g++ {} -o {.}.out -lCatch2Main -lCatch2 2>&1 | tee result.txt
 
 test: compile
 	:
