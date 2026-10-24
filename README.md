@@ -6,11 +6,15 @@
 
 ## Frontend Development
 
+Compiling the frontend requires [`fmt`](https://github.com/fmtlib/fmt), [`fd`](https://github.com/sharkdp/fd#installation), and [`make`](https://www.gnu.org/software/make/).
+
+After installing them, run `make compile`.
+
 ### Testing
 
-Compiling and running tests requires [`fd`](https://github.com/sharkdp/fd#installation) and [`make`](https://www.gnu.org/software/make/).
+Compiling and running tests requires [`Catch2`](https://github.com/catchorg/Catch2), [`fd`](https://github.com/sharkdp/fd#installation), and [`make`](https://www.gnu.org/software/make/).
 
-After installing it, run `make`.
+After installing them, run `make`.
 
 ## Backend Usage
 
