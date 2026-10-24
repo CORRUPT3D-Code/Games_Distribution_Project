@@ -6,12 +6,5 @@ TEST_CASE( "User deletion transaction", "[user,transaction]" ) {
     StandardBuyer* buyer = new StandardBuyer("buyer", "buyer@test.test", "test");
     StandardSeller* seller = new StandardSeller("seller", "seller@test.test", "test");
     Game* game = new Game("test", seller->name, buyer->name, 10.0);
-
-    // Adapted From:
-    // Answer: https://stackoverflow.com/a/2342176
-    // https://stackoverflow.com/users/8123/doug-t
-    ostringstream msg;
-    msg << "User %s has sold %s to %s.", seller->name, game->name, buyer->name;
-
-    REQUIRE( formatSellTransaction(game, buyer, seller) == msg.str() );
+    REQUIRE( formatSellTransaction(game, buyer, seller) == fmt::format("User {} has sold {} to {}.", seller->name, game->name, buyer->name) );
 }
