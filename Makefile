@@ -13,4 +13,4 @@ compile:
 	fdfind . -e cpp "$$(dirname "$(MAKEFILE_PATH)")" -x g++ {} -o {.}.out -lCatch2Main -lCatch2 2>&1 | tee compile_results.txt
 
 test: compile
-	fdfind test_ -e out "$$(dirname "$(MAKEFILE_PATH)")" -x {} 2>&1 | tee test_results.txt
+	fdfind test_ -Ie out "$$(dirname "$(MAKEFILE_PATH)")" -x {} 2>&1 | tee test_results.txt
