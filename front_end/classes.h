@@ -43,13 +43,13 @@ void setUserPassword(string& password);
 class Users {
     public:
 
-    Users() {
-            name = "";
-            email = "";
-            password = "";
-            credit = 0.0;
-            gameCollection = vector<Game>();
-        }
+    // Users() {
+    //         name = "";
+    //         email = "";
+    //         password = "";
+    //         credit = 0.0;
+    //         gameCollection = vector<Game>();
+    //     }
         
         string name;
         string email;
@@ -67,11 +67,13 @@ class Users {
         }
 
         // Constructor for the Users class that prompts the user to enter their name, email, and password
-        // Users() {
-        //     setUserName(this->name);
-        //     setUserEmail(this->email);
-        //     setUserPassword(this->password);
-        // }
+        Users() {
+            setUserName(this->name);
+            setUserEmail(this->email);
+            setUserPassword(this->password);
+            this->credit = 0.0;
+            this->gameCollection = vector<Game>();
+        }
 
         virtual ~Users() {}
 
