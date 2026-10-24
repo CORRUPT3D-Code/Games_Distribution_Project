@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <cstdio>
+#include <fmt/core.h>
 
 #include "classes.h"
 
@@ -101,25 +102,25 @@ bool parseGamePrice(const string& priceText, double& price) {
 
 // Builds the daily transaction line for a sell (code 03)
 string formatSellTransaction(const Game* game, const Users* buyer, const Users* seller) {
-    return "User " + seller->name + " has sold " + game->name + " to " + buyer->name;
+    return fmt::format("User {} has sold {} to {}.", seller->name, game->name, buyer->name);
 }
 
 // Builds the daily transaction line for a buy (code 04)
 string formatBuyTransaction(const Game* game, const Users* buyer, const Users* seller) {
-    return "User " + buyer->name + " has bought " + game->name + " from " + seller->name;
+    return fmt::format("User {} has bought {} from {}.", buyer->name, game->name, seller->name);
 }
 
 // Builds the daily transaction line for a delete (code 02)
 string formatDeleteTransaction(const Users* user) {
-    return "User " + user->name + " has been deleted.";
+    return fmt::format("User {} has been deleted.", user->name);
 }
 
 // Builds the daily transaction line for a credit refund (code 05)
 string formatRefundCreditTransaction(double credit, const Users* user) {
-    return "Credit amount " + to_string(credit) + " has been refunded to " + user->name + "'s account";
+    return fmt::format("Credit amount {} has been refunded to {}'s account.", credit, user->name);
 }
 
 // Builds the daily transaction line for a credit add (code 06)
 string formatAddCreditTransaction(double credit, const Users* user) {
-    return "Credit amount " + to_string(credit) + " has been added to " + user->name + "'s account";
+    return fmt::format("Credit amount {} has been added to {}'s account.", credit, user->name);
 }
