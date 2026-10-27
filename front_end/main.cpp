@@ -27,19 +27,19 @@ int main()
 
     listAvailableGames(availableGames);
 
-   StandardBuyer* buyer = new StandardBuyer("meow_meow_17", "ilovecats@mail.com", "bag3lf1ed_p3pp3rs_5");
-   buyer->gameCollection = availableGames;
+    StandardBuyer* buyer = new StandardBuyer("meow_meow_17", "ilovecats@mail.com", "bag3lf1ed_p3pp3rs_5");
+    buyer->gameCollection = availableGames;
 
-   StandardSeller* seller = new StandardSeller("woof_woof_19", "ilovedogs@mail.com", "p1ckl3lf1ed_oN10n$_7");
-   seller->gameCollection = availableGames;
+    StandardSeller* seller = new StandardSeller("woof_woof_19", "ilovedogs@mail.com", "p1ckl3lf1ed_oN10n$_7");
+    seller->gameCollection = availableGames;
 
-   RegularUser* user = new RegularUser();
+    RegularUser* user = new RegularUser();
 
-   cout << formatSellTransaction(game1, buyer, seller) << endl;
-   cout << formatBuyTransaction(game2, buyer, seller) << endl;
-   cout << formatDeleteTransaction(user) << endl;
-   cout << formatRefundCreditTransaction(game1->price, buyer) << endl;
-   cout << formatAddCreditTransaction(game1->price, user) << endl;
+    cout << formatSellTransaction(game1, buyer, seller) << endl;
+    cout << formatBuyTransaction(game2, buyer, seller) << endl;
+    cout << formatDeleteTransaction(user) << endl;
+    cout << formatRefundCreditTransaction(game1->price, buyer) << endl;
+    cout << formatAddCreditTransaction(game1->price, user) << endl;
 
     return 0;
 }
