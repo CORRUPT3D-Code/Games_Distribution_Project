@@ -6,7 +6,7 @@
 
 ## Frontend Development
 
-Compiling the frontend requires [`fmt`](https://github.com/fmtlib/fmt), [`fd`](https://github.com/sharkdp/fd#installation), and [`make`](https://www.gnu.org/software/make/).
+Compiling the frontend requires [`fmt`]([https://github.com/fmtlib/fmt](https://fmt.dev/12.0/get-started/#installation)), [`fd`](https://github.com/sharkdp/fd#installation), and [`make`](https://www.gnu.org/software/make/).
 
 After installing them, run `make compile`.
 
