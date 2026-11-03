@@ -1,5 +1,0 @@
-login
-player_one
-buy
-Moon Miners
-logout

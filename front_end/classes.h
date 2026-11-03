@@ -43,14 +43,6 @@ void setUserPassword(string& password);
 class Users {
     public:
 
-    // Users() {
-    //         name = "";
-    //         email = "";
-    //         password = "";
-    //         credit = 0.0;
-    //         gameCollection = vector<Game>();
-    //     }
-        
         string name;
         string email;
         string password;

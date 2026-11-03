@@ -1,5 +1,0 @@
-login
-seller_sam
-delete
-buyer_bea
-logout
