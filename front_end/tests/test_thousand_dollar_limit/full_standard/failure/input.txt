@@ -1,7 +1,0 @@
-login
-player_one
-addcredit
-600.00
-addcredit
-500.00
-logout

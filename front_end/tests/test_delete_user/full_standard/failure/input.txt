@@ -1,5 +1,0 @@
-login
-player_one
-delete
-buyer_bea
-logout

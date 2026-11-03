@@ -14,3 +14,13 @@ compile:
 
 test: compile
 	fdfind test_ -Ie out "$$(dirname "$(MAKEFILE_PATH)")" -x {} 2>&1 | tee test_results.txt
+
+main: compile
+	"$$(dirname "$(MAKEFILE_PATH)")"/front_end/main.out
+
+clean:
+	fdfind . -Ie out "$$(dirname "$(MAKEFILE_PATH)")" -x rm
+
+setup:
+	sudo apt install catch2 fd-find libfmt-dev
+	sudo ln -sf $$(which fdfind) $$(dirname $$(which fdfind))/fd

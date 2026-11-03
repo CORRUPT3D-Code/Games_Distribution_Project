@@ -1,2 +1,0 @@
-06 buyer_bea       BS 000100.00
-00 buyer_bea       BS 000150.00

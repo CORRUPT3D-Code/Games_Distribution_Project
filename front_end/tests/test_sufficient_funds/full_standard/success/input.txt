@@ -1,6 +1,0 @@
-login
-player_one
-buy
-Castle Siege
-seller_sam
-logout

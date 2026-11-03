@@ -1,6 +1,0 @@
-login
-buyer_bea
-buy
-Titan Wars
-seller_sam
-logout
