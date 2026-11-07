@@ -33,11 +33,13 @@ int main()
     StandardSeller* seller = new StandardSeller("woof_woof_19", "ilovedogs@mail.com", "p1ckl3lf1ed_oN10n$_7");
     seller->gameCollection = availableGames;
 
+    Admin* admin = new Admin("admin", "admin@corrupet3d.code", "admin");
+
     RegularUser* user = new RegularUser();
 
     cout << formatSellTransaction(game1, buyer, seller) << endl;
     cout << formatBuyTransaction(game2, buyer, seller) << endl;
-    cout << formatDeleteTransaction(user) << endl;
+    cout << formatDeleteTransaction(user, admin) << endl;
     cout << formatRefundCreditTransaction(game1->price, buyer) << endl;
     cout << formatAddCreditTransaction(game1->price, user) << endl;
 

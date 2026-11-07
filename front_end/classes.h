@@ -90,7 +90,7 @@ class Admin : public Users {
     using Users::Users;
 
     public:
-        string getTypeCode() const { return ""; }
+        string getTypeCode() const { return "admin"; }
     };
 
 class RegularUser : public Users {
