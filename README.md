@@ -8,6 +8,8 @@
 
 Compiling the frontend requires [`fmt`](https://fmt.dev/12.0/get-started/#installation), [`fd`](https://github.com/sharkdp/fd#installation), and [`make`](https://www.gnu.org/software/make/).
 
+To quickly install the first two on Debian-based distributions, install [`make`](https://www.gnu.org/software/make/), then run `make setup`.
+
 After installing them, run `make compile`.
 
 ### Testing
