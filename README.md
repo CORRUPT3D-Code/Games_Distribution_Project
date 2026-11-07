@@ -16,6 +16,8 @@ After installing them, run `make compile`.
 
 Compiling and running tests requires [`Catch2`](https://github.com/catchorg/Catch2), [`fd`](https://github.com/sharkdp/fd#installation), and [`make`](https://www.gnu.org/software/make/).
 
+To quickly install the first two on Debian-based distributions, install [`make`](https://www.gnu.org/software/make/), then run `make setup` if you haven't already.
+
 After installing them, run `make`.
 
 ## Backend Usage
