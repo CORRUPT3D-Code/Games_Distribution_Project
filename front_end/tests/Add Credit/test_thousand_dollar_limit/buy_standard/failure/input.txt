@@ -1,5 +1,0 @@
-login
-buyer_bea
-addcredit
-1000.01
-logout

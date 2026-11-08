@@ -1,5 +1,0 @@
-login
-buyer_bea
-accounts
-list
-logout

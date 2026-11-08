@@ -1,6 +1,0 @@
-login
-player_one
-buy
-Dragon Realm
-seller_sam
-logout

@@ -1,5 +1,0 @@
-logout
-login
-player_one
-logout
-logout

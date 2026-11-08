@@ -1,5 +1,0 @@
-login
-player_one
-addcredit
-buyer_bea
-logout

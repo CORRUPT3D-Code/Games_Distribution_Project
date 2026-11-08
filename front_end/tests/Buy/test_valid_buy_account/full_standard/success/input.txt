@@ -1,6 +1,0 @@
-login
-player_one
-buy
-Space Raiders
-seller_sam
-logout

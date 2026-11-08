@@ -1,6 +1,0 @@
-login
-seller_sam
-create
-new_gamer
-full-standard
-logout
