@@ -70,7 +70,7 @@ class Users {
         virtual ~Users() {}
 
         // Returns the account type code: "AA", "FS", "BS" or "SS"
-        virtual string getTypeCode() const { return ""; }
+        virtual string getTypeCode() const { return "user"; }
 
         // Returns true if this account can buy games
         virtual bool canBuy() const { return false; }
@@ -100,7 +100,7 @@ class RegularUser : public Users {
     using Users::Users;
 
     public:
-        string getTypeCode() const { return ""; }
+        string getTypeCode() const { return "regular_user"; }
     };
 
 class StandardBuyer : public Users {
@@ -110,7 +110,7 @@ class StandardBuyer : public Users {
     using Users::Users;
 
     public:
-        string getTypeCode() const { return ""; }
+        string getTypeCode() const { return "standard_buyer"; }
         bool canSell() const { return false; }
     };
 
@@ -121,6 +121,6 @@ class StandardSeller : public Users {
     using Users::Users;
 
     public:
-        string getTypeCode() const { return ""; }
+        string getTypeCode() const { return "standard_seller"; }
         bool canBuy() const { return false; }
     };
