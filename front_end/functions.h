@@ -39,8 +39,8 @@ string formatBuyTransaction(const Game* game, const Users* buyer, const Users* s
 }
 
 // Builds the daily transaction line for a delete (code 02)
-string formatDeleteTransaction(const Users* user, const Admin* admin) {
-    return fmt::format("User {} has been deleted by administrator {}.", user->name, admin->name);
+string formatDeleteTransaction(const Users* deletee, const Users* deleter) {
+    return fmt::format("User {} has been deleted by administrator {}.", deletee->name, deleter->name);
 }
 
 // Builds the daily transaction line for a credit refund (code 05)
@@ -98,34 +98,47 @@ void listAvailableGames(vector<Game>& availableGames) {
 void displayActiveAccounts(const Users* currentUser, const vector<Users*>& accounts) {
 }
 
-// Admin only: deletes the specified user.
-bool deleteUser(Users* user, Admin* admin, FILE* dailyTransactions, vector<Users*>& accounts) {
-    if (admin->getTypeCode() == "admin") {
-        if (admin->name == user->name) {
-            cerr << fmt::format("ERROR: Administrator {} is attempting to delete themselves.", admin->name) << std::endl;
-            exit(1);
+// Admin only: deletes the specified user using the specified administrator.
+bool deleteUser(Users* deletee, Users* deleter, FILE* dailyTransactions, vector<Users*>& accounts) {
+
+    // Delete the user if the administrator is actually an administrator.
+    if (deleter->getTypeCode() == "admin") {
+
+        // Check if the administrator is trying to delete themselves.
+        if (deleter->name == deletee->name) {
+            cerr << fmt::format("ERROR: Administrator {} is attempting to delete themselves.", deleter->name) << std::endl;
+            return false;
         };
-        if (!userExists(user, accounts)) {
-            cerr << fmt::format("ERROR: User {} does not exist.", user->name) << std::endl;
-            exit(1);
+
+        // Check if the user to be deleted actually exists.
+        if (!userExists(deletee, accounts)) {
+            cerr << fmt::format("ERROR: User {} does not exist.", deletee->name) << std::endl;
+            return false;
         }
+
+        // Loop through the list of user accounts and delete the user.
         for (int i = 0; i < accounts.size() + 1; i++) {
-            if (accounts[i]->name == user->name) {
+            if (accounts[i]->name == deletee->name) {
                 accounts.erase(accounts.begin() + i);
+
+                // Log the results if the user was sucessfully deleted.
+                // Adapted From: https://www.geeksforgeeks.org/cpp/cpp-program-to-create-a-temporary-file/
+                // And:
+                // Answer: https://stackoverflow.com/a/347959
+                // User: https://stackoverflow.com/users/34509
+                fputs(formatDeleteTransaction(deletee, deleter).c_str(), dailyTransactions);
+
                 break;
             }
         }
 
-        // Adapted From: https://www.geeksforgeeks.org/cpp/cpp-program-to-create-a-temporary-file/
-        // And:
-        // Answer: https://stackoverflow.com/a/347959
-        // User: https://stackoverflow.com/users/34509
-        fputs(formatDeleteTransaction(user, admin).c_str(), dailyTransactions);
-
         return true;
     } else {
-        cerr << fmt::format("ERROR: Administrator {} is not actually an administrator.", admin->name) << std::endl;
-        exit(1);
+
+        // The administrator was not actually an administrator.
+        cerr << fmt::format("ERROR: Administrator {} is not actually an administrator.", deleter->name) << std::endl;
+        return false;
+
     }
 }
 
