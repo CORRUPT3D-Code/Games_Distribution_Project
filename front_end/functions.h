@@ -1,8 +1,10 @@
 #include <iomanip>
 #include <iostream>
+#include <sstream>
 #include <string>
 #include <vector>
 #include <cstdio>
+#include <cstdlib>
 #include <fmt/core.h>
 
 #include "classes.h"
@@ -27,6 +29,73 @@ const double MAX_GAME_PRICE = 999.99;
 const string SELL_TRANSACTION_CODE = "03";
 const string BUY_TRANSACTION_CODE = "04";
 
+// ---------------------------------------------------------------------------
+// Little helper functions that buy, sell, list and display accounts use.
+// They are up here so that the bigger functions further down can use them.
+// ---------------------------------------------------------------------------
+
+// Reads one line that the user typed and puts it in "line".
+// Windows text files end every line with "\r\n" instead of just "\n",
+// so if there is a sneaky "\r" left at the end we chop it off.
+// Gives back false if there was nothing left to read.
+bool readLine(string& line) {
+    if (!getline(cin, line)) {
+        line = "";
+        return false;
+    }
+    if (line.size() > 0 && line[line.size() - 1] == '\r') {
+        line = line.substr(0, line.size() - 1);
+    }
+    return true;
+}
+
+// Turns a number like 20 into the text "20.00" (always 2 decimal places, like money)
+string moneyText(double amount) {
+    stringstream ss;
+    ss << fixed << setprecision(2) << amount;
+    return ss.str();
+}
+
+// Turns a number into money text and puts zeros in front until it is "width" long.
+// Example: zeroPadMoney(20, 6) gives "020.00". The transaction file needs this.
+string zeroPadMoney(double amount, int width) {
+    string text = moneyText(amount);
+    while (text.size() < width) {
+        text = "0" + text;
+    }
+    return text;
+}
+
+// Adds spaces to the end of the text until it is "width" long.
+// Example: padRight("Bob", 6) gives "Bob   ". The transaction file needs this too.
+string padRight(string text, int width) {
+    while (text.size() < width) {
+        text = text + " ";
+    }
+    return text;
+}
+
+// Gives back the long name of the account type, like "admin" or "buy-standard".
+// We use the 2 letter code from the class to figure it out.
+string getTypeName(const Users* user) {
+    string code = user->getTypeCode();
+    if (code == "AA") {
+        return "admin";
+    }
+    if (code == "FS") {
+        return "full-standard";
+    }
+    if (code == "BS") {
+        return "buy-standard";
+    }
+    if (code == "SS") {
+        return "sell-standard";
+    }
+    return "unknown";
+}
+
+// ---------------------------------------------------------------------------
+
 // Prompts the user to enter and submit account information and login into an account.
 void userLogin() {
 }
@@ -39,12 +108,127 @@ void userLogout() {
 void createUser() {
 }
 
+// These are written further down in the file, but sell and buy need them,
+// so we tell the compiler they exist right now.
+Users* findUser(const vector<Users*>& accounts, const string& username);
+Game* findGame(std::vector<Game>& availableGames, const string& gameName);
+bool isValidGameName(const string& gameName, const vector<Game>& availableGames);
+bool parseGamePrice(const string& priceText, double& price);
+string formatSellTransaction(const Game* game, const Users* buyer, const Users* seller);
+string formatBuyTransaction(const Game* game, const Users* buyer, const Users* seller);
+
 // Asks for a game name and price, then puts the game up for sale
 void sellGame(Users* seller, vector<Game>& availableGames, vector<string>& dailyTransactions) {
+    // Step 1: buy-standard accounts are not allowed to sell anything, so stop right away
+    if (!seller->canSell()) {
+        cout << "Error: " << getTypeName(seller) << " accounts cannot sell games." << endl;
+        return;
+    }
+
+    // Step 2: ask for the name of the game
+    string gameName;
+    cout << "Enter game name:" << endl;
+    readLine(gameName);
+
+    // check the name (not empty, not too long, not already used).
+    // isValidGameName prints the error message for us if something is wrong.
+    if (!isValidGameName(gameName, availableGames)) {
+        return;
+    }
+
+    // Step 3: ask for the price
+    string priceText;
+    cout << "Enter price:" << endl;
+    readLine(priceText);
+
+    // turn the text into a number. parseGamePrice prints the error if it's bad
+    double price = 0.0;
+    if (!parseGamePrice(priceText, price)) {
+        return;
+    }
+
+    // Step 4: everything is good! make the game and put it in the store.
+    // listedThisSession is true because new games can't be bought until the next session.
+    Game newGame(gameName, seller->name, "", price, true);
+    availableGames.push_back(newGame);
+
+    // save it for the daily transaction file (it gets written when they logout)
+    dailyTransactions.push_back(formatSellTransaction(&newGame, nullptr, seller));
+
+    cout << gameName << " is now for sale at $" << moneyText(price) << "." << endl;
 }
 
 // Asks for a game name and seller, then buys the game for the current user
 void buyGame(Users* buyer, vector<Users*>& accounts, vector<Game>& availableGames, vector<string>& dailyTransactions) {
+    // Step 1: sell-standard accounts are not allowed to buy, so stop right away
+    if (!buyer->canBuy()) {
+        cout << "Error: " << getTypeName(buyer) << " accounts cannot buy games." << endl;
+        return;
+    }
+
+    // Step 2: ask what game they want
+    string gameName;
+    cout << "Enter game name:" << endl;
+    readLine(gameName);
+
+    // the game has to be in the store, and it can't be one that was
+    // only put up for sale this session (those wait until next session)
+    Game* game = findGame(availableGames, gameName);
+    if (game == nullptr || game->listedThisSession) {
+        cout << "Error: Game " << gameName << " is not available for purchase." << endl;
+        return;
+    }
+
+    // you can't buy a game you already have
+    if (buyer->ownsGame(gameName)) {
+        cout << "Error: You already own " << gameName << "." << endl;
+        return;
+    }
+
+    // Step 3: ask who they are buying it from
+    string sellerName;
+    cout << "Enter seller's username:" << endl;
+    readLine(sellerName);
+
+    // the seller has to be a real account
+    Users* seller = findUser(accounts, sellerName);
+    if (seller == nullptr) {
+        cout << "Error: Seller " << sellerName << " does not exist." << endl;
+        return;
+    }
+
+    // and the seller has to actually be the one selling this game
+    if (game->sellerUsername != seller->name) {
+        cout << "Error: " << sellerName << " is not selling " << gameName << "." << endl;
+        return;
+    }
+
+    // Step 4: make sure the buyer has enough money
+    if (buyer->credit < game->price) {
+        cout << "Error: Insufficient funds. " << gameName << " costs $" << moneyText(game->price)
+             << " but your balance is $" << moneyText(buyer->credit) << "." << endl;
+        return;
+    }
+
+    // Step 5: everything checks out, so do the purchase!
+    // take the money from the buyer and give it to the seller
+    buyer->credit = buyer->credit - game->price;
+    seller->credit = seller->credit + game->price;
+
+    // put a copy of the game in the buyer's collection
+    Game boughtGame = *game;
+    boughtGame.buyerUsername = buyer->name;
+    buyer->gameCollection.push_back(boughtGame);
+
+    // save it for the daily transaction file
+    dailyTransactions.push_back(formatBuyTransaction(game, buyer, seller));
+
+    cout << "Purchase successful: " << gameName << " bought from " << sellerName
+         << " for $" << moneyText(game->price) << "." << endl;
+    cout << "$" << moneyText(game->price) << " deducted from your account. New balance: $"
+         << moneyText(buyer->credit) << "." << endl;
+    cout << "$" << moneyText(game->price) << " credited to " << sellerName << "." << endl;
+    cout << gameName << " added to your collection." << endl;
 }
 
 // Prints every game available for purchase
@@ -61,6 +245,18 @@ void listAvailableGames(vector<Game>& availableGames) {
 
 // Admin only: prints every active account with its type and credit
 void displayActiveAccounts(const Users* currentUser, const vector<Users*>& accounts) {
+    // only admins are allowed to see everyone's accounts
+    if (currentUser->getTypeCode() != "AA") {
+        cout << "Error: Only admin accounts can display active accounts." << endl;
+        return;
+    }
+
+    // print every account, one per line, like: player_one - full-standard - $200.00
+    cout << "Active accounts:" << endl;
+    for (int i = 0; i < accounts.size(); i++) {
+        cout << accounts[i]->name << " - " << getTypeName(accounts[i]) << " - $"
+             << moneyText(accounts[i]->credit) << endl;
+    }
 }
 
 // Admin only: deletes the specified user.
@@ -82,32 +278,127 @@ bool userExists(Users* user) {
 
 // Returns the account with the given username, or nullptr if not found
 Users* findUser(const vector<Users*>& accounts, const string& username) {
-    return nullptr;
+    // look at every account one by one
+    for (int i = 0; i < accounts.size(); i++) {
+        if (accounts[i]->name == username) {
+            return accounts[i];   // found them!
+        }
+    }
+    return nullptr;   // nobody has that name
 }
 
 // Returns the game with the given name, or nullptr if not found
 Game* findGame(std::vector<Game>& availableGames, const string& gameName) {
-    return nullptr;
+    // look at every game one by one
+    for (int i = 0; i < availableGames.size(); i++) {
+        if (availableGames[i].name == gameName) {
+            return &availableGames[i];   // found it! give back where it lives
+        }
+    }
+    return nullptr;   // no game has that name
 }
 
 // Returns true if the name is 1-25 characters and not already used
+// (if the name is bad it also prints why)
 bool isValidGameName(const string& gameName, const vector<Game>& availableGames) {
-    return false;
+    // can't be blank
+    if (gameName.size() == 0) {
+        cout << "Error: Game name cannot be empty." << endl;
+        return false;
+    }
+
+    // can't be longer than 25 letters
+    if (gameName.size() > MAX_GAME_NAME_LENGTH) {
+        cout << "Error: Game name must be at most " << MAX_GAME_NAME_LENGTH << " characters." << endl;
+        return false;
+    }
+
+    // no other game can have the same name (this includes games added this session)
+    for (int i = 0; i < availableGames.size(); i++) {
+        if (availableGames[i].name == gameName) {
+            cout << "Error: A game named " << gameName << " already exists." << endl;
+            return false;
+        }
+    }
+
+    return true;
 }
 
 // Converts the price text to a number; returns false if invalid or over $999.99
+// (if the price is bad it also prints why)
 bool parseGamePrice(const string& priceText, double& price) {
-    return false;
+    // We go through the text one letter at a time to make sure it looks like a price.
+    // Allowed: an optional minus sign, some digits, and then maybe a dot with 1 or 2 digits.
+    // So "15", "15.5", "15.50" and "-5.00" are ok, but "abc", "free" and "12.345" are not.
+    int i = 0;
+    int digitsBeforeDot = 0;
+    int digitsAfterDot = 0;
+    bool sawDot = false;
+    bool looksOk = true;
+
+    // a minus sign is only allowed at the very start
+    if (priceText.size() > 0 && priceText[0] == '-') {
+        i = 1;
+    }
+
+    while (i < priceText.size()) {
+        char c = priceText[i];
+        if (c >= '0' && c <= '9') {
+            if (sawDot) {
+                digitsAfterDot++;
+            } else {
+                digitsBeforeDot++;
+            }
+        } else if (c == '.' && !sawDot) {
+            sawDot = true;
+        } else {
+            looksOk = false;   // some letter or symbol that doesn't belong in a price
+        }
+        i++;
+    }
+
+    // there has to be at least one digit before the dot
+    if (digitsBeforeDot == 0) {
+        looksOk = false;
+    }
+    // money only has 2 decimal places (and if there's a dot, something has to come after it)
+    if (sawDot && (digitsAfterDot == 0 || digitsAfterDot > 2)) {
+        looksOk = false;
+    }
+
+    if (!looksOk) {
+        cout << "Error: Invalid price " << priceText << "." << endl;
+        return false;
+    }
+
+    // now we know it's a real number, so turn the text into a double
+    price = atof(priceText.c_str());
+
+    if (price > MAX_GAME_PRICE) {
+        cout << "Error: Price must be at most $" << moneyText(MAX_GAME_PRICE) << "." << endl;
+        return false;
+    }
+    if (price <= 0) {
+        cout << "Error: Price must be greater than $0.00." << endl;
+        return false;
+    }
+
+    return true;
 }
 
 // Builds the daily transaction line for a sell (code 03)
+// It looks like:  03 Moon Base                  meow_meow_17    012.00
+// (a sell doesn't have a buyer, so the buyer one is ignored and can be nullptr)
 string formatSellTransaction(const Game* game, const Users* buyer, const Users* seller) {
-    return fmt::format("User {} has sold {} to {}.", seller->name, game->name, buyer->name);
+    return SELL_TRANSACTION_CODE + " " + padRight(game->name, 26) + " " + padRight(seller->name, 15) + " "
+           + zeroPadMoney(game->price, 6);
 }
 
 // Builds the daily transaction line for a buy (code 04)
+// It looks like:  04 Space Raiders              seller_sam      buyer_bea       020.00
 string formatBuyTransaction(const Game* game, const Users* buyer, const Users* seller) {
-    return fmt::format("User {} has bought {} from {}.", buyer->name, game->name, seller->name);
+    return BUY_TRANSACTION_CODE + " " + padRight(game->name, 26) + " " + padRight(seller->name, 15) + " "
+           + padRight(buyer->name, 15) + " " + zeroPadMoney(game->price, 6);
 }
 
 // Builds the daily transaction line for a delete (code 02)

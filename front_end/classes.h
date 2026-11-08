@@ -73,13 +73,24 @@ class Users {
         virtual string getTypeCode() const { return ""; }
 
         // Returns true if this account can buy games
-        virtual bool canBuy() const { return false; }
+        // (most accounts can, so the default is yes. The sell-standard class says no)
+        virtual bool canBuy() const { return true; }
 
         // Returns true if this account can sell games
-        virtual bool canSell() const { return false; }
+        // (most accounts can, so the default is yes. The buy-standard class says no)
+        virtual bool canSell() const { return true; }
 
         // Returns true if the user already owns the game
-        bool ownsGame(const string& gameName) const { return false; }
+        bool ownsGame(const string& gameName) const {
+            // go through every game in their collection and see if the name matches
+            for (int i = 0; i < gameCollection.size(); i++) {
+                if (gameCollection[i].name == gameName) {
+                    return true;
+                }
+            }
+            // we looked at all of them and none matched, so they don't own it
+            return false;
+        }
 };
 
 // Child classes for different types of users, they inherit name, email and password from Users
@@ -90,7 +101,7 @@ class Admin : public Users {
     using Users::Users;
 
     public:
-        string getTypeCode() const { return ""; }
+        string getTypeCode() const { return "AA"; }
     };
 
 class RegularUser : public Users {
@@ -100,7 +111,7 @@ class RegularUser : public Users {
     using Users::Users;
 
     public:
-        string getTypeCode() const { return ""; }
+        string getTypeCode() const { return "FS"; }
     };
 
 class StandardBuyer : public Users {
@@ -110,7 +121,7 @@ class StandardBuyer : public Users {
     using Users::Users;
 
     public:
-        string getTypeCode() const { return ""; }
+        string getTypeCode() const { return "BS"; }
         bool canSell() const { return false; }
     };
 
@@ -121,6 +132,6 @@ class StandardSeller : public Users {
     using Users::Users;
 
     public:
-        string getTypeCode() const { return ""; }
+        string getTypeCode() const { return "SS"; }
         bool canBuy() const { return false; }
     };
