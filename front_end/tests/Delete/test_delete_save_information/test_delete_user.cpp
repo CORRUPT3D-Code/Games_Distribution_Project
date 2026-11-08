@@ -1,9 +1,12 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "../../../functions.h"
-#include "../../../classes.h"
 
 TEST_CASE( "User deletion transaction", "[user,transaction]" ) {
-    RegularUser* user = new RegularUser("test", "test@test.test", "test");
-    REQUIRE( formatDeleteTransaction(user) == fmt::format("User {} has been deleted.", user->name) );
+    RegularUser* user = new RegularUser("test", "test@corrupt3d.code", "test");
+    Admin* admin = new Admin("admin", "admin@corrupt3d.code", "admin");
+    REQUIRE( formatDeleteTransaction(user, admin) == fmt::format(
+        "User {} has been deleted by administrator {}.",
+        user->name,
+        admin->name) );
 }
