@@ -8,11 +8,15 @@
 
 Compiling the frontend requires [`fmt`](https://fmt.dev/12.0/get-started/#installation), [`fd`](https://github.com/sharkdp/fd#installation), and [`make`](https://www.gnu.org/software/make/).
 
+To quickly install the first two on Debian-based distributions, install [`make`](https://www.gnu.org/software/make/), then run `make setup`.
+
 After installing them, run `make compile`.
 
 ### Testing
 
 Compiling and running tests requires [`Catch2`](https://github.com/catchorg/Catch2), [`fd`](https://github.com/sharkdp/fd#installation), and [`make`](https://www.gnu.org/software/make/).
+
+To quickly install the first two on Debian-based distributions, install [`make`](https://www.gnu.org/software/make/), then run `make setup` if you haven't already.
 
 After installing them, run `make`.
 

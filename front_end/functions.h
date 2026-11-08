@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -29,6 +30,7 @@ const double MAX_GAME_PRICE = 999.99;
 const string SELL_TRANSACTION_CODE = "03";
 const string BUY_TRANSACTION_CODE = "04";
 
+<<<<<<< HEAD
 // ---------------------------------------------------------------------------
 // Little helper functions that buy, sell, list and display accounts use.
 // They are up here so that the bigger functions further down can use them.
@@ -95,6 +97,41 @@ string getTypeName(const Users* user) {
 }
 
 // ---------------------------------------------------------------------------
+=======
+// Builds the daily transaction line for a sell (code 03)
+string formatSellTransaction(const Game* game, const Users* buyer, const Users* seller) {
+    return fmt::format("User {} has sold {} to {}.", seller->name, game->name, buyer->name);
+}
+
+// Builds the daily transaction line for a buy (code 04)
+string formatBuyTransaction(const Game* game, const Users* buyer, const Users* seller) {
+    return fmt::format("User {} has bought {} from {}.", buyer->name, game->name, seller->name);
+}
+
+// Builds the daily transaction line for a delete (code 02)
+string formatDeleteTransaction(const Users* user, const Admin* admin) {
+    return fmt::format("User {} has been deleted by administrator {}.", user->name, admin->name);
+}
+
+// Builds the daily transaction line for a credit refund (code 05)
+string formatRefundCreditTransaction(double credit, const Users* user) {
+    return fmt::format("Credit amount {} has been refunded to {}'s account.", credit, user->name);
+}
+
+// Builds the daily transaction line for a credit add (code 06)
+string formatAddCreditTransaction(double credit, const Users* user) {
+    return fmt::format("Credit amount {} has been added to {}'s account.", credit, user->name);
+}
+
+bool userExists(Users* user, const vector<Users*>& accounts) {
+
+    // Adapted From:
+    // Answer: https://stackoverflow.com/a/3450906
+    // User: https://stackoverflow.com/users/147845/you
+    return std::find(accounts.begin(), accounts.end(), user) != accounts.end();
+
+}
+>>>>>>> fa84dc4239babfec41c6a6e1f08e732ad2a0d729
 
 // Prompts the user to enter and submit account information and login into an account.
 void userLogin() {
@@ -260,7 +297,34 @@ void displayActiveAccounts(const Users* currentUser, const vector<Users*>& accou
 }
 
 // Admin only: deletes the specified user.
-void deleteUser(Users* user, vector<string>& dailyTransactions) {
+bool deleteUser(Users* user, Admin* admin, FILE* dailyTransactions, vector<Users*>& accounts) {
+    if (admin->getTypeCode() == "admin") {
+        if (admin->name == user->name) {
+            cerr << fmt::format("ERROR: Administrator {} is attempting to delete themselves.", admin->name) << std::endl;
+            exit(1);
+        };
+        if (!userExists(user, accounts)) {
+            cerr << fmt::format("ERROR: User {} does not exist.", user->name) << std::endl;
+            exit(1);
+        }
+        for (int i = 0; i < accounts.size() + 1; i++) {
+            if (accounts[i]->name == user->name) {
+                accounts.erase(accounts.begin() + i);
+                break;
+            }
+        }
+
+        // Adapted From: https://www.geeksforgeeks.org/cpp/cpp-program-to-create-a-temporary-file/
+        // And:
+        // Answer: https://stackoverflow.com/a/347959
+        // User: https://stackoverflow.com/users/34509
+        fputs(formatDeleteTransaction(user, admin).c_str(), dailyTransactions);
+
+        return true;
+    } else {
+        cerr << fmt::format("ERROR: Administrator {} is not actually an administrator.", admin->name) << std::endl;
+        exit(1);
+    }
 }
 
 // Refunds the specified amount of credit to the specified user.
@@ -272,12 +336,9 @@ void addCreditUser(Users* user, double credit, vector<string>& dailyTransactions
     // Check if user is an admin.
 }
 
-bool userExists(Users* user) {
-    return true;
-}
-
 // Returns the account with the given username, or nullptr if not found
 Users* findUser(const vector<Users*>& accounts, const string& username) {
+<<<<<<< HEAD
     // look at every account one by one
     for (int i = 0; i < accounts.size(); i++) {
         if (accounts[i]->name == username) {
@@ -285,6 +346,12 @@ Users* findUser(const vector<Users*>& accounts, const string& username) {
         }
     }
     return nullptr;   // nobody has that name
+=======
+    for (Users* user : accounts) {
+        if (user->name == username) return user;
+    }
+    return nullptr;
+>>>>>>> fa84dc4239babfec41c6a6e1f08e732ad2a0d729
 }
 
 // Returns the game with the given name, or nullptr if not found
@@ -385,6 +452,7 @@ bool parseGamePrice(const string& priceText, double& price) {
 
     return true;
 }
+<<<<<<< HEAD
 
 // Builds the daily transaction line for a sell (code 03)
 // It looks like:  03 Moon Base                  meow_meow_17    012.00
@@ -415,3 +483,5 @@ string formatRefundCreditTransaction(double credit, const Users* user) {
 string formatAddCreditTransaction(double credit, const Users* user) {
     return fmt::format("Credit amount {} has been added to {}'s account.", credit, user->name);
 }
+=======
+>>>>>>> fa84dc4239babfec41c6a6e1f08e732ad2a0d729
