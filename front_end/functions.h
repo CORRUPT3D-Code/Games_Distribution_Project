@@ -151,10 +151,47 @@ bool userExists(Users* user, const vector<Users*>& accounts) {
 
 // Prompts the user to enter and submit account information and login into an account.
 void userLogin() {
+    string name, password; 
+
+    cout << "Enter your name: ";
+    getline(cin, name);
+
+    cout << "Enter your password: ";
+    getline(cin, password);
+
+    ifstream accounts_file("front_end/tests/Login/test_login_read_accounts_file/admin/success/accounts_file.txt", ios::in);
+    string accounts_file_line = "";
+    vector<string> accounts;
+
+    while (getline(accounts_file, accounts_file_line)) {
+        accounts.push_back(accounts_file_line);
+    }
+
+    int found_users_count = 0;
+    for (string user : accounts) {
+        if (user.find(name) != string::npos) {
+            found_users_count++;
+        }
+    }
+
+        if (found_users_count != 0) {
+            cout << fmt::format("Welcome back, {}.", name) << endl;
+        }
+
+        else {
+            cout << fmt::format("{} does not appear as an existing user.",name) << endl;
+        }
 }
 
 // Asks the user if they want to logout of the current session, and prints the daily transaction file upon logout.
-void userLogout() {
+void userLogout(string username) {
+    string user_input;
+    cout << fmt::format("Do you want to logout, {}? [Y/n]", username);
+    getline(cin, user_input);
+
+    if (user_input.find("Y") != string::npos) {
+        cout << fmt::format("Successfully logged out! See you soon!") << endl;
+    }
 }
 
 // Asks the user if they want to create a new account, then asks the user to submit required information for an account.
