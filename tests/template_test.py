@@ -9,7 +9,7 @@ forbidden_text = []
 # Answer: https://stackoverflow.com/a/31976060
 # User: https://stackoverflow.com/users/278842/christopher-oezbek
 if os.name == "nt":
-    forbidden_chars = ["<", ">", ":", '"', "/", "|", "?", "*"]
+    forbidden_characters = ["<", ">", ":", '"', "/", "|", "?", "*"]
     forbidden_text.extend(
         (
             "CON",
@@ -37,24 +37,24 @@ if os.name == "nt":
         )
     )
 elif os.name == "darwin":
-    forbidden_chars = [":", "/"]
+    forbidden_characters = [":", "/"]
 else:
-    forbidden_chars = ["/"]
+    forbidden_characters = ["/"]
 
 
-def forbidden_start(c):
-    return not (json.dumps(c).startswith('"\\') or (c in forbidden_chars))
+def forbidden_prefix(c):
+    return not (json.dumps(c).startswith('"\\') or (c in forbidden_characters))
 
 
 # Adapted From:
 # Answer: https://stackoverflow.com/a/3031026
 # User: https://stackoverflow.com/users/235698/mark-tolonen
-char_strat = st.characters(codec="utf-8").filter(forbidden_start)
+character_strategy = st.characters(codec="utf-8").filter(forbidden_prefix)
 
 name_strat = st.one_of(
-    st.integers().map(str),
-    char_strat,
-    st.text(alphabet=char_strat).filter(forbidden_start),
+    st.integers().map(abs).map(str),
+    character_strategy,
+    st.text(alphabet=character_strategy).filter(forbidden_prefix),
 )
 
 
