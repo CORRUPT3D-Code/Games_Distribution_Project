@@ -125,21 +125,6 @@ string formatAddCreditTransaction(double credit, const Users* user) {
     return fmt::format("Credit amount {} has been added to {}'s account.", credit, user->name);
 }
 
-// Builds the daily transaction line for a delete (code 02)
-string formatDeleteTransaction(const Users* user) {
-    return fmt::format("User {} has been deleted.", user->name);
-}
-
-// Builds the daily transaction line for a credit refund (code 05)
-string formatRefundCreditTransaction(double credit, const Users* user) {
-    return fmt::format("Credit amount {} has been refunded to {}'s account.", credit, user->name);
-}
-
-// Builds the daily transaction line for a credit add (code 06)
-string formatAddCreditTransaction(double credit, const Users* user) {
-    return fmt::format("Credit amount {} has been added to {}'s account.", credit, user->name);
-}
-
 bool userExists(Users* user, const vector<Users*>& accounts) {
 
     // Adapted From:
@@ -167,8 +152,6 @@ Users* findUser(const vector<Users*>& accounts, const string& username);
 Game* findGame(std::vector<Game>& availableGames, const string& gameName);
 bool isValidGameName(const string& gameName, const vector<Game>& availableGames);
 bool parseGamePrice(const string& priceText, double& price);
-string formatSellTransaction(const Game* game, const Users* buyer, const Users* seller);
-string formatBuyTransaction(const Game* game, const Users* buyer, const Users* seller);
 
 // Asks for a game name and price, then puts the game up for sale
 void sellGame(Users* seller, vector<Game>& availableGames, vector<string>& dailyTransactions) {
