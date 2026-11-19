@@ -29,10 +29,8 @@ Install [`uv`](https://docs.astral.sh/uv/getting-started/installation/#installat
 ```bash
 git clone https://github.com/CORRUPT3D-Code/SQA_Project.git
 cd SQA_Project
-uv run sqa server start
+uv run --directory BackEnd/phase4 sqa
 ```
-
-Once the server is up, open http://localhost in your browser.
 
 ## Backend Development
 
@@ -64,11 +62,21 @@ uv run poe build
 
 ### Testing
 
+Install [`uv`](https://docs.astral.sh/uv/getting-started/installation/#installation-methods) (Python ≥ 3.14 required).
+
+Tests run in parallel across all available CPU cores via `pytest-xdist`.
+
+#### Testing with `uv`
+
 ```bash
 uv run pytest
 ```
 
-Tests run in parallel across all available CPU cores via `pytest-xdist`.
+#### Testing with `PyCharm`
+
+1. Load the project into PyCharm.
+2. Open the test file with the test you want to run.
+3. Click the green `play` button next to the test definition and click `Run 'Python tests for ...'`.
 
 ### Formatting
 
