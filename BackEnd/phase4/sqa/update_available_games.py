@@ -1,61 +1,37 @@
+from pathlib import Path
+
 # Reads in the previous day's daily transaction file and updates the available games file with the new quantities.
+def update_available_games(transaction_file: Path, available_games_file: Path, output_file: Path) -> None:
+    """
+    Adds and removes games based on the merged daily transactions file and writes them to a new file.
 
-import os
+    Args:
+        transaction_file (Path): The merged daily transaction file.
+        available_games_file (Path): The available games file.
+        output_file (Path): The updated games file.
+    """
 
-# Paths are built from this file's location, so the script works no matter
-# which folder it is run from (terminal, PyCharm, any OS).
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.join(SCRIPT_DIR, "..", "..", "..")
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, "FrontEnd", "phase2", "data")
+    transactions = transaction_file.read_text().split("\n") # Read the daily transactions file and split it into a list of transactions.
 
-TRANSACTION_FILE = os.path.join(SCRIPT_DIR, "daily_transactions.txt")
-AVAILABLE_GAMES_FILE = os.path.join(OUTPUT_DIR, "games.txt")
-OUTPUT_FILE = os.path.join(SCRIPT_DIR, "updated_games.txt")
+    # Create a list to hold the available games.
+    new_available_games = []
 
-"""
+    # Read the available games file to see what games are currently available.
+    old_available_games = set(available_games_file.read_text().split("\n"))
 
-THIS PART HANDLES UPDATING THE AVAILABLE GAMES FILE BASED ON THE GAMES SOLD IN THE DAILY TRANSACTIONS.
+    unavailable_games = set() # Create a set to hold the games that are no longer available.
+    for transaction in transactions:
 
-"""
-# Read the daily transaction file to see what games were sold. If a game was sold, we will update the available games file to reflect it.
-with open(TRANSACTION_FILE, "r") as file:
-    transactions = file.readlines()
+        if transaction.startswith("03"): # If the transaction is a game bought transaction, add the game to the new available games set.
+            ...
 
-    # Create a dictionary to hold the available games and their prices.
-    available_games_dict = []
+        elif transaction.startswith("04"): # If the transaction is a game sold transaction, add the game to the unavailable games set.
+            unavailable_games.add(transaction[2:22].strip())
 
-    # Read the available games file to see what games are currently available and their prices.
-    with open(AVAILABLE_GAMES_FILE, "r") as file:
-        old_available_games = set(file.readlines())
-        unavailable_games = set()
-        for transaction in transactions:
-            if transaction.startswith("04"): 
-                unavailable_games.add(transaction[2:22].strip())    
-        new_available_games = old_available_games - unavailable_games
+    for game in old_available_games: # Loop through the old available games and add them to the new available games list if they are not in the unavailable games set.
+        if game[:20].strip() not in unavailable_games:
+            new_available_games.append(game.strip())
 
-# Write the updated available games back to the available games file.
-with open(OUTPUT_FILE, "w") as file:
-    for game in new_available_games:
-        file.write(f"{game}\n")
 
-""""
-
-THIS PART HANDLES UPDATING THE AVAILABLE GAMES FILE BASED ON THE GAMES BOUGHT IN THE DAILY TRANSACTIONS.
-
-"""
-# Read the daily transaction file to see what games were sold. If a game was sold, we will update the available games file to reflect it.
-with open(TRANSACTION_FILE, "r") as file:
-    transactions = file.readlines()
-
-    # Create a dictionary to hold the available games and their prices.
-    available_games_dict = []
-
-    # Read the available games file to see what games are currently available and their prices.
-    with open(AVAILABLE_GAMES_FILE, "r") as file:
-        
-       
-# Write the updated available games back to the available games file.
-with open(OUTPUT_FILE, "w") as file:
-    
-
-# If game has been sold, game is not available.
+    # Write the updated available games back to the available games file.
+    output_file.write_text("\n".join(new_available_games))
