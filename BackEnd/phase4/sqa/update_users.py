@@ -26,12 +26,12 @@ def update_users(transaction_file: Path, current_users_file: Path, output_file: 
             ...
 
         elif transaction.startswith("02"): # If the transaction is a delete user transaction, we will add the user to the non_active_users set.
-            non_active_users.add(transaction[3:18].strip())
+            ...
 
     for user in old_current_users:
         if user[:15].strip() not in non_active_users: # Checks to make sure the user should not be deleted from the current users file
-            new_current_users.append(user.strip())
+            ...
 
         
     # Write the updated current users list to the new users file.
-    output_file.write_text("\n".join(new_current_users))    
+    ...    
