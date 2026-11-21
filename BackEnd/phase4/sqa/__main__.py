@@ -1,15 +1,9 @@
-import rich_click as click
-
 from pathlib import Path
-from rich.traceback import install
 
-from .merge_daily_transaction_files import merge_daily_transaction_files
-from .update_available_games import update_available_games
-from .update_users import update_users
-from .update_games_collection import update_games_collection
-
-# Prettify error tracebacks.
-install(show_locals=True)
+from merge_daily_transaction_files import merge_daily_transaction_files
+from update_available_games import update_available_games
+from update_users import update_users
+from update_games_collection import update_games_collection
 
 def resolve_path(path):
     """
@@ -39,7 +33,6 @@ def resolve_path(path):
 #     # Return a resolved filesystem path.
 #     return resolve_path(value)
 
-@click.command()
 def main():
     """
     Reads in the previous day's daily transactions and merges them to a singular daily transaction file.
