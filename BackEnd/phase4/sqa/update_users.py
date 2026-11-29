@@ -31,6 +31,6 @@ def update_users(transaction_file: Path, current_users_file: Path, output_file: 
         if user[:15].strip() not in non_active_users: # Checks to make sure the user should not be deleted from the current users file
             new_current_users.append(user.strip())
 
-        
+
     # Write the updated current users list to the new users file.
     output_file.write_text("\n".join(new_current_users))    
