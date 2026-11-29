@@ -1,4 +1,4 @@
-from pytest import fixture
+from pytest import fixture, mark
 import os
 from datetime import datetime, date, timedelta
 from pathlib import Path
@@ -33,7 +33,11 @@ def transaction_files_directory(tmp_path):
 
     return tmp_path
 
-def test_merge_daily_transaction_files(transaction_files_directory):
+def test_merge_1_daily_transaction_file(transaction_files_directory):
     output_file = transaction_files_directory / "o.atf"
     sqa.merge_daily_transaction_files(transaction_files_directory / "daily", output_file=output_file)
     assert output_file.read_text().strip() == (transaction_files_directory / "m.atf").read_text().strip()
+
+@mark.xfail()
+def test_merge_0_daily_transaction_file(tmp_path):
+    ...
