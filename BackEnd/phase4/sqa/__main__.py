@@ -36,6 +36,8 @@ def resolve_path(path):
 def main():
     """
     Reads in the previous day's daily transactions and merges them to a singular daily transaction file.
+
+    ...
     """
 
     # The current running file.
