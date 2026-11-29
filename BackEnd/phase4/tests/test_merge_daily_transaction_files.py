@@ -38,6 +38,7 @@ def test_merge_1_daily_transaction_file(transaction_files_directory):
     sqa.merge_daily_transaction_files(transaction_files_directory / "daily", output_file=output_file)
     assert output_file.read_text().strip() == (transaction_files_directory / "m.atf").read_text().strip()
 
-@mark.xfail()
+@mark.xfail(raises=FileNotFoundError)
 def test_merge_0_daily_transaction_file(tmp_path):
-    ...
+    output_file = tmp_path / "o.atf"
+    sqa.merge_daily_transaction_files(tmp_path / "daily", output_file=output_file)
