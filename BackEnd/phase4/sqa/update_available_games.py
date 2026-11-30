@@ -24,7 +24,7 @@ def update_available_games(transaction_file: Path, available_games_file: Path, o
     for transaction in transactions:
 
         if transaction.startswith("03"): # If the transaction is a game bought transaction, add the game to the new available games set.
-            ...
+            new_available_games.append(transaction[2:22].strip())
 
         elif transaction.startswith("04"): # If the transaction is a game sold transaction, add the game to the unavailable games set.
             unavailable_games.add(transaction[2:22].strip())
