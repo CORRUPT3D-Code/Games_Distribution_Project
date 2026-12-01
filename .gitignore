@@ -2,6 +2,7 @@
 /obj
 .idea
 .nicegui
+.vscode
 
 # Python-generated files
 __pycache__/
