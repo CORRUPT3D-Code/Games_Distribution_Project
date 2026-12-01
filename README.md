@@ -23,7 +23,7 @@ python3 BackEnd/phase4/sqa/__main__.py
 ## Backend Development
 ### Testing
 
-### From PyCharm
+#### From PyCharm
 
 1. Navigate to the `BackEnd/phase4/tests` directory.
 2. Open the file with the tests you want to run.
