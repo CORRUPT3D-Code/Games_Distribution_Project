@@ -6,7 +6,8 @@
       "PowerShell(powershell -NoProfile -Command \"Set-Location C:\\\\Users\\\\User\\\\Desktop\\\\QA\\\\SQA_Project; \\(make --version | Select-Object -First 1\\); '--- at repo root ---'; make; '--- in FrontEnd\\\\phase2 ---'; Set-Location FrontEnd\\\\phase2; make\")",
       "Bash(command -v make)",
       "Bash(make)",
-      "PowerShell($cands = @\\('C:\\\\msys64','C:\\\\tools\\\\msys64',\"$env:LOCALAPPDATA\\\\msys64\",\"$env:USERPROFILE\\\\msys64\",'D:\\\\msys64','C:\\\\msys2'\\); foreach \\($c in $cands\\) { if \\(Test-Path \"$c\\\\usr\\\\bin\\\\bash.exe\"\\) { \"found: $c\" } }; Get-ChildItem 'HKCU:\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall','HKLM:\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall' -ErrorAction SilentlyContinue | ForEach-Object { $p = Get-ItemProperty $_.PSPath; if \\($p.DisplayName -match 'MSYS2'\\) { \"registry: $\\($p.DisplayName\\) -> $\\($p.InstallLocation\\)\" } })"
+      "PowerShell($cands = @\\('C:\\\\msys64','C:\\\\tools\\\\msys64',\"$env:LOCALAPPDATA\\\\msys64\",\"$env:USERPROFILE\\\\msys64\",'D:\\\\msys64','C:\\\\msys2'\\); foreach \\($c in $cands\\) { if \\(Test-Path \"$c\\\\usr\\\\bin\\\\bash.exe\"\\) { \"found: $c\" } }; Get-ChildItem 'HKCU:\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall','HKLM:\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall' -ErrorAction SilentlyContinue | ForEach-Object { $p = Get-ItemProperty $_.PSPath; if \\($p.DisplayName -match 'MSYS2'\\) { \"registry: $\\($p.DisplayName\\) -> $\\($p.InstallLocation\\)\" } })",
+      "PowerShell(git merge --no-commit --no-ff -X theirs origin/Phase-5-Temp; \"--- status:\"; git status --short)"
     ]
   }
 }
