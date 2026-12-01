@@ -37,5 +37,7 @@ def update_users(transaction_file: Path, current_users_file: Path, output_file: 
             new_current_users.append(user_transaction.strip())
 
 
-    # Write the updated current users list to the new users file.
+    # Create the new users file's parent directory and
+    # write the updated current users list to the new users file.
+    output_file.parent.mkdir(parents=True, exist_ok=True)
     output_file.write_text("\n".join(new_current_users))

@@ -45,5 +45,8 @@ def merge_daily_transaction_files(transaction_directory: Path, output_file: Path
     # Add an empty daily transaction file: no real transactions, just the end of session line.
     transactions.append("00                                                            000000.00")
 
-    # Write the previous day's transactions to the output file seperated by newlines.
+    # Create the output file's parent directory and
+    # write the previous day's transactions to the output file
+    # seperated by newlines.
+    output_file.parent.mkdir(parents=True, exist_ok=True)
     output_file.write_text("\n".join(transactions))
