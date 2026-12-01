@@ -63,7 +63,3 @@ Genshin Impact             fulluser        025.00
 
 def test_add_available_games(transaction_file_directory, available_games_file_directory):
     return
-
-@mark.xfail(raises=FileNotFoundError)
-def test_update_0_daily_transaction_file(tmp_path):
-    return
