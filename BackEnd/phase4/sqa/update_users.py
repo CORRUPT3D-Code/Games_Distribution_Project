@@ -16,21 +16,26 @@ def update_users(transaction_file: Path, current_users_file: Path, output_file: 
     new_current_users = []
 
     # Read the current users file to see what users are currently active.
-    old_current_users = set(current_users_file.read_text().split("\n"))
+    old_current_users: list = current_users_file.read_text().split("\n")
 
-    non_active_users = set() # Create a set of user accounts that are no longer active based on the daily transactions file.
+    non_active_users = [] # Create a set of user accounts that are no longer active based on the daily transactions file.
     for transaction in transactions:
 
         if transaction.startswith("01"): # If the transaction is an add user transaction, we will add the user to the new_current_users list.
-            new_current_users.append(transaction[3:18].strip())
+
+            # TODO: Capping at 18 characters into the transaction line seems to end
+            #       just before the user types and funds.
+            # new_current_users.append(transaction[3:18].strip())
+            new_current_users.append(transaction[3:].strip())
 
         elif transaction.startswith("02"): # If the transaction is a delete user transaction, we will add the user to the non_active_users set.
-            non_active_users.add(transaction[3:18].strip())
+            non_active_users.append(transaction[3:18].strip())
 
-    for user in old_current_users:
-        if user[:15].strip() not in non_active_users: # Checks to make sure the user should not be deleted from the current users file
-            new_current_users.append(user.strip())
+    for user_transaction in old_current_users:
+        user = user_transaction[:15].strip()
+        if user and user not in non_active_users: # Checks to make sure the user should not be deleted from the current users file
+            new_current_users.append(user_transaction.strip())
 
 
     # Write the updated current users list to the new users file.
-    output_file.write_text("\n".join(new_current_users))    
+    output_file.write_text("\n".join(new_current_users))
