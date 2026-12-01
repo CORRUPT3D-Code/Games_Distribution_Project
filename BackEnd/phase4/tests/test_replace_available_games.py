@@ -61,7 +61,3 @@ Super Mario 3D World       selluser        025.00
 
 def test_replace_available_games(transaction_file_directory, available_games_file_directory):
     return
-
-@mark.xfail(raises=FileNotFoundError)
-def test_replace_0_games_daily_transaction_file(tmp_path):
-    return

@@ -58,7 +58,3 @@ END                                        000.00
 
 def test_delete_available_games(transaction_file_directory, available_games_file_directory):
     return
-
-@mark.xfail(raises=FileNotFoundError)
-def test_delete_0_games_daily_transaction_file(tmp_path):
-    return

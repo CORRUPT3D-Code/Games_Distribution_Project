@@ -18,16 +18,16 @@ def update_available_games(transaction_file: Path, available_games_file: Path, o
     new_available_games = []
 
     # Read the available games file to see what games are currently available.
-    old_available_games = set(available_games_file.read_text().split("\n"))
+    old_available_games = available_games_file.read_text().split("\n")
 
-    unavailable_games = set() # Create a set to hold the games that are no longer available.
+    unavailable_games = [] # Create a set to hold the games that are no longer available.
     for transaction in transactions:
 
         if transaction.startswith("03"): # If the transaction is a game bought transaction, add the game to the new available games set.
             new_available_games.append(transaction[2:22].strip())
 
         elif transaction.startswith("04"): # If the transaction is a game sold transaction, add the game to the unavailable games set.
-            unavailable_games.add(transaction[2:22].strip())
+            unavailable_games.append(transaction[2:22].strip())
 
     for game in old_available_games: # Loop through the old available games and add them to the new available games list if they are not in the unavailable games set.
         if game[:20].strip() not in unavailable_games:
