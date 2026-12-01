@@ -1,4 +1,10 @@
 Stardew Valley             selluser        015.00
 Hades                      fulluser        025.00
 Pricey Game                selluser        999.99
+Undertale                  fulluser        015.00
+Tomodachi Life             selluser        025.00
+Cuphead                    selluser        999.99
+Pokemon Sun & Moon         fulluser        015.00
+Persona 5 Royal            fulluser        025.00
+
 END                                        000.00
