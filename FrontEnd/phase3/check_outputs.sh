@@ -11,8 +11,9 @@
 # For every test input in tests/inputs/ it makes two comparisons:
 #   1. transaction file:  <run>/<test>.atf  against  tests/expected/<test>.etf
 #   2. terminal output:   <run>/<test>.out  against  tests/expected/<test>.out
-# A missing newline at the very end of a file is ignored; every other
-# difference (spacing, padding, wording, line order) counts as a failure.
+# A missing newline at the very end of a file is ignored, and so are Windows
+# (CRLF) line endings, since the Front End writes those when run on Windows;
+# every other difference (spacing, padding, wording, line order) counts as a failure.
 #
 # Results are written into the run folder:
 #   report.txt    one line per test: PASS, or FAIL and which output was wrong
@@ -43,12 +44,12 @@ failures="$run_dir/failures.txt"
 : > "$failures"
 
 # Prints the differences between an expected file and an actual file
-# (with "<" lines expected and ">" lines actual), ignoring a missing final newline.
-# Returns 0 if they match.
+# (with "<" lines expected and ">" lines actual), ignoring a missing final newline
+# and CRLF line endings. Returns 0 if they match.
 compare() {
     local expected_file="$1"
     local actual_file="$2"
-    diff <(sed -e '$a\' "$expected_file") <(sed -e '$a\' "$actual_file")
+    diff <(sed -e 's/\r$//' -e '$a\' "$expected_file") <(sed -e 's/\r$//' -e '$a\' "$actual_file")
 }
 
 passed=0

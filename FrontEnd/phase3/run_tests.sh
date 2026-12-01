@@ -35,7 +35,13 @@ name_prefix="$1"                                # optional: only run tests start
 
 # ---- 1. Build the Front End so the tests always run the latest code ----
 echo "Building the Front End..."
-if ! make -s -C "$FRONTEND_DIR"; then
+# GNU make is called "make" on Linux and macOS, but "mingw32-make" in the Windows MinGW toolchain
+MAKE_CMD=$(command -v make || command -v mingw32-make)
+if [ -z "$MAKE_CMD" ]; then
+    echo "Could not find make or mingw32-make, no tests were run."
+    exit 1
+fi
+if ! "$MAKE_CMD" -s -C "$FRONTEND_DIR"; then
     echo "Build failed, no tests were run."
     exit 1
 fi

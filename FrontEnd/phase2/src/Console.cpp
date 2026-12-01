@@ -29,6 +29,13 @@ std::string Console::prompt(const std::string& promptText) {
         return "";
     }
 
+    // Drop the invisible UTF-8 byte-order mark PowerShell puts before the first line
+    // it pipes into a program; otherwise the first command would not be recognised.
+    static const std::string BYTE_ORDER_MARK = "\xEF\xBB\xBF";
+    if (line.compare(0, BYTE_ORDER_MARK.size(), BYTE_ORDER_MARK) == 0) {
+        line.erase(0, BYTE_ORDER_MARK.size());
+    }
+
     // Drop the '\r' left by Windows line endings; any other spacing is kept as typed.
     if (!line.empty() && line.back() == '\r') {
         line.pop_back();

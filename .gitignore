@@ -36,5 +36,7 @@ notes
 # C++
 *_results.txt
 *.out
+# ...except the Front End tests' expected terminal output, which the tests need
+!FrontEnd/phase3/tests/expected/*.out
 
 htmlReport

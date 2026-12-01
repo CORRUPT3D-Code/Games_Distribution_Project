@@ -22,7 +22,7 @@ def update_users(transaction_file: Path, current_users_file: Path, output_file: 
     for transaction in transactions:
 
         if transaction.startswith("01"): # If the transaction is an add user transaction, we will add the user to the new_current_users list.
-            ...
+            new_current_users.append(transaction[3:18].strip())
 
         elif transaction.startswith("02"): # If the transaction is a delete user transaction, we will add the user to the non_active_users set.
             non_active_users.add(transaction[3:18].strip())
