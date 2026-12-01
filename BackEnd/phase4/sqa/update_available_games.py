@@ -34,5 +34,7 @@ def update_available_games(transaction_file: Path, available_games_file: Path, o
             new_available_games.append(game.strip())
 
 
-    # Write the updated available games back to the available games file.
+    # Create the available games file's parent directory and
+    # write the updated available games back to the available games file.
+    output_file.parent.mkdir(parents=True, exist_ok=True)
     output_file.write_text("\n".join(new_available_games))
