@@ -19,7 +19,7 @@ OWNED_OWNER_START = OWNED_GAME_START + GAME_NAME_WIDTH + 1
 
 def field(line: str, start: int, width: int) -> str:
     """Returns the fixed-width field at `start`, without its padding."""
-    return line[start:start + width].rstrip()
+    return line[start : start + width].rstrip()
 
 
 def collection_line(game: str, owner: str) -> str:
@@ -27,7 +27,9 @@ def collection_line(game: str, owner: str) -> str:
     return f"{game:<{GAME_NAME_WIDTH}} {owner:<{USERNAME_WIDTH}}"
 
 
-def update_games_collection(transaction_file: Path, games_collection_file: Path, output_file: Path) -> None:
+def update_games_collection(
+    transaction_file: Path, games_collection_file: Path, output_file: Path
+) -> None:
     """
     Adds a game to its buyer's collection for every buy transaction and writes the result to a new file.
 

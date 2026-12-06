@@ -7,15 +7,19 @@ from pathlib import Path
 # Answer: https://stackoverflow.com/a/67692
 # User: https://stackoverflow.com/users/sebastian-rittau
 from importlib.util import spec_from_file_location, module_from_spec
-spec = spec_from_file_location("sqa", Path(__file__).parent.parent / "sqa" / "update_available_games.py")
+
+spec = spec_from_file_location(
+    "sqa", Path(__file__).parent.parent / "sqa" / "update_available_games.py"
+)
 sqa = module_from_spec(spec)
-spec.loader.exec_module(sqa) 
+spec.loader.exec_module(sqa)
 
 
 @fixture
-def temp_output_directory(tmp_path : Path):
+def temp_output_directory(tmp_path: Path):
     output_file = tmp_path / "o.atf"
     return tmp_path
+
 
 @fixture
 def transaction_file_directory(tmp_path: Path):
@@ -32,6 +36,7 @@ def transaction_file_directory(tmp_path: Path):
 00                    000000.00
 """)
     return tmp_path
+
 
 @fixture
 def available_games_file_directory(tmp_path: Path):
@@ -60,8 +65,9 @@ END                                        000.00
     return tmp_path
 
 
-
-def test_old_available_games(transaction_file_directory, available_games_file_directory, temp_output_directory):
+def test_old_available_games(
+    transaction_file_directory, available_games_file_directory, temp_output_directory
+):
     output_file = temp_output_directory / "o.atf"
     transaction_file = transaction_file_directory / "transactions.txt"
     old_games_file = available_games_file_directory / "old_available_games.txt"
@@ -70,7 +76,10 @@ def test_old_available_games(transaction_file_directory, available_games_file_di
     updated_games_file = Path(__file__).parent.parent / "sqa" / "updated_games.txt"
     assert output_file.read_text().strip() == updated_games_file.read_text().strip()
 
-def test_delete_available_games(transaction_file_directory, available_games_file_directory, temp_output_directory):
+
+def test_delete_available_games(
+    transaction_file_directory, available_games_file_directory, temp_output_directory
+):
     output_file = temp_output_directory / "o.atf"
     transaction_file = transaction_file_directory / "transactions.txt"
     delete_games_file = available_games_file_directory / "updated_available_games.txt"
