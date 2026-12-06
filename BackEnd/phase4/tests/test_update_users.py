@@ -7,9 +7,13 @@ from pathlib import Path
 # Answer: https://stackoverflow.com/a/67692
 # User: https://stackoverflow.com/users/sebastian-rittau
 from importlib.util import spec_from_file_location, module_from_spec
-spec = spec_from_file_location("sqa", Path(__file__).parent.parent / "sqa" / "update_users.py")
+
+spec = spec_from_file_location(
+    "sqa", Path(__file__).parent.parent / "sqa" / "update_users.py"
+)
 sqa = module_from_spec(spec)
 spec.loader.exec_module(sqa)
+
 
 @fixture
 def addition_transaction_file(tmp_path: Path):
@@ -23,6 +27,7 @@ def addition_transaction_file(tmp_path: Path):
 """)
     return transactions
 
+
 @fixture
 def deletion_transaction_file(tmp_path: Path):
     transactions = tmp_path / "transactions.atf"
@@ -34,6 +39,7 @@ def deletion_transaction_file(tmp_path: Path):
 00                    000000.00
 """)
     return transactions
+
 
 @fixture
 def old_user_file(tmp_path: Path):
@@ -49,6 +55,7 @@ j               FS 001000.00
 i               AA 010000.00
 """)
     return users
+
 
 @fixture
 def newly_added_user_file(tmp_path: Path):
@@ -69,6 +76,7 @@ i               AA 010000.00
 """)
     return users
 
+
 @fixture
 def newly_deleted_user_file(tmp_path: Path):
     users = tmp_path / "new_users.atf"
@@ -80,12 +88,20 @@ d               SS 000010.00
 """)
     return users
 
-def test_adding_users(addition_transaction_file, old_user_file, newly_added_user_file, tmp_path):
+
+def test_adding_users(
+    addition_transaction_file, old_user_file, newly_added_user_file, tmp_path
+):
     output_file = tmp_path / "o.atf"
     sqa.update_users(addition_transaction_file, old_user_file, output_file)
     assert output_file.read_text().strip() == newly_added_user_file.read_text().strip()
 
-def test_deleting_users(deletion_transaction_file, old_user_file, newly_deleted_user_file, tmp_path):
+
+def test_deleting_users(
+    deletion_transaction_file, old_user_file, newly_deleted_user_file, tmp_path
+):
     output_file = tmp_path / "o.atf"
     sqa.update_users(deletion_transaction_file, old_user_file, output_file)
-    assert output_file.read_text().strip() == newly_deleted_user_file.read_text().strip()
+    assert (
+        output_file.read_text().strip() == newly_deleted_user_file.read_text().strip()
+    )

@@ -7,9 +7,13 @@ from pathlib import Path
 # Answer: https://stackoverflow.com/a/67692
 # User: https://stackoverflow.com/users/sebastian-rittau
 from importlib.util import spec_from_file_location, module_from_spec
-spec = spec_from_file_location("sqa", Path(__file__).parent.parent / "sqa" / "merge_daily_transaction_files.py")
+
+spec = spec_from_file_location(
+    "sqa", Path(__file__).parent.parent / "sqa" / "merge_daily_transaction_files.py"
+)
 sqa = module_from_spec(spec)
 spec.loader.exec_module(sqa)
+
 
 def make_transaction_files(tmp_path: Path, extension: str, timetravel: bool = True):
     """
@@ -34,10 +38,15 @@ def make_transaction_files(tmp_path: Path, extension: str, timetravel: bool = Tr
 
             if timetravel:
                 yesterday = date.today() - timedelta(days=1)
-                timestamp = datetime.combine(yesterday, datetime.now().time()).timestamp()
+                timestamp = datetime.combine(
+                    yesterday, datetime.now().time()
+                ).timestamp()
 
                 os.utime(f, (timestamp, timestamp))
-        M.write("00                                                            000000.00\n")
+        M.write(
+            "00                                                            000000.00\n"
+        )
+
 
 @fixture
 def atf_transaction_files_directory(tmp_path: Path):
@@ -50,6 +59,7 @@ def atf_transaction_files_directory(tmp_path: Path):
     make_transaction_files(tmp_path, "atf")
     return tmp_path
 
+
 @fixture
 def btf_transaction_files_directory(tmp_path):
     """
@@ -60,6 +70,7 @@ def btf_transaction_files_directory(tmp_path):
     """
     make_transaction_files(tmp_path, "btf")
     return tmp_path
+
 
 @fixture
 def todays_atf_transaction_files_directory(tmp_path):
@@ -73,10 +84,17 @@ def todays_atf_transaction_files_directory(tmp_path):
     make_transaction_files(tmp_path, "btf", False)
     return tmp_path
 
+
 def test_merge_1_daily_transaction_file(atf_transaction_files_directory):
     output_file = atf_transaction_files_directory / "o.atf"
-    sqa.merge_daily_transaction_files(atf_transaction_files_directory / "daily", output_file)
-    assert output_file.read_text().strip() == (atf_transaction_files_directory / "m.atf").read_text().strip()
+    sqa.merge_daily_transaction_files(
+        atf_transaction_files_directory / "daily", output_file
+    )
+    assert (
+        output_file.read_text().strip()
+        == (atf_transaction_files_directory / "m.atf").read_text().strip()
+    )
+
 
 # Mark the test as expected to fail with a `FileNotFoundError` error.
 @mark.xfail(raises=FileNotFoundError)
@@ -86,6 +104,7 @@ def test_merge_empty_daily_transaction_files_directory(tmp_path):
     assert not list(daily_transaction_files_directory.iterdir())
     sqa.merge_daily_transaction_files(daily_transaction_files_directory, output_file)
 
+
 # Mark the test as expected to fail with a `FileNotFoundError` error.
 @mark.xfail(raises=FileNotFoundError)
 def test_merge_no_atf_daily_transaction_files(btf_transaction_files_directory):
@@ -93,15 +112,24 @@ def test_merge_no_atf_daily_transaction_files(btf_transaction_files_directory):
     daily_transaction_files_directory = btf_transaction_files_directory / "daily"
     for transaction_file in daily_transaction_files_directory.iterdir():
         assert transaction_file.suffix != ".atf"
-    sqa.merge_daily_transaction_files(daily_transaction_files_directory / "daily", output_file)
+    sqa.merge_daily_transaction_files(
+        daily_transaction_files_directory / "daily", output_file
+    )
+
 
 # Mark the test as expected to fail with a `FileNotFoundError` error.
 @mark.xfail(raises=FileNotFoundError)
-def test_merge_no_atf_daily_transaction_files_yesterday(todays_atf_transaction_files_directory):
+def test_merge_no_atf_daily_transaction_files_yesterday(
+    todays_atf_transaction_files_directory,
+):
     output_file = todays_atf_transaction_files_directory / "o.atf"
     daily_transaction_files_directory = todays_atf_transaction_files_directory / "daily"
     for transaction_file in daily_transaction_files_directory.iterdir():
-        transaction_date = datetime.fromtimestamp(transaction_file.stat().st_mtime).date()
+        transaction_date = datetime.fromtimestamp(
+            transaction_file.stat().st_mtime
+        ).date()
         yesterday = date.today() - timedelta(days=1)
         assert transaction_date != yesterday
-    sqa.merge_daily_transaction_files(todays_atf_transaction_files_directory / "daily", output_file)
+    sqa.merge_daily_transaction_files(
+        todays_atf_transaction_files_directory / "daily", output_file
+    )

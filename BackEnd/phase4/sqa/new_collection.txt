@@ -1,4 +1,0 @@
-Hades                      buyuser        
-Portal 2                   fulluser       
-Rich Game                  admin          
-END                                       

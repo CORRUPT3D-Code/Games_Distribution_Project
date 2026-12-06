@@ -40,3 +40,5 @@ notes
 !FrontEnd/phase3/tests/expected/*.out
 
 htmlReport
+day*
+BackEnd/phase4/sqa/data

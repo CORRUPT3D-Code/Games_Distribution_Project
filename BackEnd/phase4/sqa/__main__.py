@@ -1,9 +1,11 @@
+import sys
 from pathlib import Path
 
 from merge_daily_transaction_files import merge_daily_transaction_files
 from update_available_games import update_available_games
 from update_users import update_users
 from update_games_collection import update_games_collection
+
 
 def resolve_path(path):
     """
@@ -33,12 +35,16 @@ def resolve_path(path):
 #     # Return a resolved filesystem path.
 #     return resolve_path(value)
 
+
 def main():
     """
     Reads in the previous day's daily transactions and merges them to a singular daily transaction file.
 
     ...
     """
+
+    # The folder that holds the transaction file from the previous day & it's updated files (games collection, games available, users available)
+    transaction_file_date = f"day_{sys.argv[1] if len(sys.argv) > 1 else 0}"
 
     # The current running file.
     current_file: Path = Path(__file__)
@@ -62,31 +68,46 @@ def main():
     current_users_file: Path = frontend_directory / "phase2" / "data" / "users.txt"
 
     # The games collection file.
-    games_collection_file: Path = frontend_directory / "phase2" / "data" / "collection.txt"
+    games_collection_file: Path = (
+        frontend_directory / "phase2" / "data" / "collection.txt"
+    )
 
     # The merged daily tansactions file.
-    merged_daily_transactions_file: Path = current_directory / "daily_transactions.txt"
+    merged_daily_transactions_file: Path = (
+        current_directory / transaction_file_date / "daily_transactions.txt"
+    )
 
     # The updated games file.
-    updated_games_file: Path = current_directory / "new_games.txt"
+    updated_games_file: Path = (
+        current_directory / transaction_file_date / "games.txt"
+    )
 
     # The updated users file.
-    updated_users_file: Path = current_directory / "new_users.txt"
+    updated_users_file: Path = (
+        current_directory / transaction_file_date / "users.txt"
+    )
 
     # The updated games collection file.
-    updated_collection_file: Path = current_directory / "new_collection.txt"
+    updated_collection_file: Path = (
+        current_directory / transaction_file_date / "collection.txt"
+    )
 
     # Merges all the daily transaction files from the previous day into a single transaction file.
     merge_daily_transaction_files(transaction_directory, merged_daily_transactions_file)
 
     # Adds and removes games based on the merged daily transactions file and writes them to a new file.
-    update_available_games(merged_daily_transactions_file, available_games_file, updated_games_file)
+    update_available_games(
+        merged_daily_transactions_file, available_games_file, updated_games_file
+    )
 
     # Adds and removes users based on the merged daily transactions file and writes them to a new file.
     update_users(merged_daily_transactions_file, current_users_file, updated_users_file)
 
     # ...
-    update_games_collection(merged_daily_transactions_file, games_collection_file, updated_collection_file)
+    update_games_collection(
+        merged_daily_transactions_file, games_collection_file, updated_collection_file
+    )
+
 
 if __name__ == "__main__":
     main()
