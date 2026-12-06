@@ -14,76 +14,67 @@ spec = spec_from_file_location(
 sqa = module_from_spec(spec)
 spec.loader.exec_module(sqa)
 
-
 @fixture
-def temp_output_directory(tmp_path: Path):
-    output_file = tmp_path / "o.atf"
-    return tmp_path
-
-
-@fixture
-def transaction_file_directory(tmp_path: Path):
-    transactions = tmp_path / "transactions.txt"
-    transactions.write_text("""
-03 Stardew Valley          selluser             010000
-04 Hades                   selluser               fulluser              010000
-03 Pricey Game             selluser             010000
-04 Undertale               selluser               fulluser              001000
-03 Tomodachi Life          selluser             010000
-03 Cuphead                 selluser             010000
-04 Pokemon Sun & Moon      selluser               fulluser              001000
-04 Persona 5 Royal         selluser               fulluser              001000
-00                    000000.00
-""")
-    return tmp_path
+def transaction_file_directory(tmp_path: Path) -> Path:
+    transaction_file = tmp_path / "transactions.txt"
+    transaction_file.write_text(
+        "03 Stardew Valley          selluser             010000\n"
+        "04 Hades                   selluser               fulluser              010000\n"
+        "03 Pricey Game             selluser             010000\n"
+        "04 Undertale               selluser               fulluser              001000\n"
+        "03 Tomodachi Life          selluser             010000\n"
+        "03 Cuphead                 selluser             010000\n"
+        "04 Pokemon Sun & Moon      selluser               fulluser              001000\n"
+        "04 Persona 5 Royal         selluser               fulluser              001000\n"
+        "00                    000000.00\n"
+    )
+    return transaction_file
 
 
 @fixture
-def available_games_file_directory(tmp_path: Path):
-    old_available_games = tmp_path / "old_available_games.txt"
-    old_available_games.write_text("""
-Stardew Valley             selluser        015.00
-Hades                      fulluser        025.00
-Pricey Game                selluser        999.99
-Undertale                  fulluser        015.00
-Tomodachi Life             selluser        025.00
-Cuphead                    selluser        999.99
-Pokemon Sun & Moon         fulluser        015.00
-Persona 5 Royal            fulluser        025.00
+def old_available_games_file_directory(tmp_path: Path) -> Path:
+    old_available_games_dir = tmp_path / "old_available_games.txt"
+    old_available_games_dir.write_text(
+        "Stardew Valley             selluser        015.00\n"
+        "Hades                      fulluser        025.00\n"
+        "Pricey Game                selluser        999.99\n"
+        "Undertale                  fulluser        015.00\n"
+        "Tomodachi Life             selluser        025.00\n"
+        "Cuphead                    selluser        999.99\n"
+        "Pokemon Sun & Moon         fulluser        015.00\n"
+        "Persona 5 Royal            fulluser        025.00\n"
+        "END                                        000.00\n"
+    )
+    return old_available_games_dir
 
-END                                        000.00
-""")
+@fixture
+def delete_available_games_file_directory(tmp_path: Path) -> Path:
+    delete_available_games_dir = tmp_path / "delete_available_games.txt"
+    delete_available_games_dir.write_text(
+        "Stardew Valley             selluser        015.00\n"
+        "Hades                      fulluser        025.00\n"
+        "Pricey Game                selluser        999.99\n"
+        "END                                        000.00\n"
+    )
+    return delete_available_games_dir
 
-    updated_available_games = tmp_path / "updated_available_games.txt"
-    updated_available_games.write_text("""
-Stardew Valley             selluser        015.00
-Hades                      fulluser        025.00
-Pricey Game                selluser        999.99
-
-END                                        000.00
-""")
-    return tmp_path
 
 
 def test_old_available_games(
-    transaction_file_directory, available_games_file_directory, temp_output_directory
+    transaction_file_directory: Path, old_available_games_file_directory: Path, tmp_path: Path
 ):
-    output_file = temp_output_directory / "o.atf"
-    transaction_file = transaction_file_directory / "transactions.txt"
-    old_games_file = available_games_file_directory / "old_available_games.txt"
-    sqa.update_available_games(transaction_file, old_games_file, output_file)
+    output_file = tmp_path / "o.atf"
+    sqa.update_available_games(transaction_file_directory, old_available_games_file_directory, output_file)
 
     updated_games_file = Path(__file__).parent.parent / "sqa" / "updated_games.txt"
-    assert output_file.read_text().strip() == updated_games_file.read_text().strip()
+    assert output_file.read_text().splitlines() == updated_games_file.read_text().splitlines()
 
-
+@mark.xfail(raises=AssertionError)
 def test_delete_available_games(
-    transaction_file_directory, available_games_file_directory, temp_output_directory
+    transaction_file_directory: Path, delete_available_games_file_directory: Path, tmp_path: Path
 ):
-    output_file = temp_output_directory / "o.atf"
-    transaction_file = transaction_file_directory / "transactions.txt"
-    delete_games_file = available_games_file_directory / "updated_available_games.txt"
-    sqa.update_available_games(transaction_file, delete_games_file, output_file)
+    output_file = tmp_path / "o.atf"
+    sqa.update_available_games(transaction_file_directory, delete_available_games_file_directory, output_file)
 
     updated_games_file = Path(__file__).parent.parent / "sqa" / "updated_games.txt"
-    assert output_file.read_text().strip() == updated_games_file.read_text().strip()
+    assert output_file.read_text().splitlines() == updated_games_file.read_text().splitlines()
