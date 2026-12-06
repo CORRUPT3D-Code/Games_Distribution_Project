@@ -3,6 +3,7 @@
 .idea
 .nicegui
 .vscode
+.claude
 
 # Python-generated files
 __pycache__/
