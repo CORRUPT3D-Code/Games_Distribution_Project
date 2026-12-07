@@ -48,6 +48,7 @@ def old_available_games_file_directory(tmp_path: Path) -> Path:
     )
     return old_available_games_dir
 
+
 @fixture
 def add_available_games_file_directory(tmp_path: Path) -> Path:
     add_available_games_dir = tmp_path / "add_available_games.txt"
@@ -68,20 +69,35 @@ def add_available_games_file_directory(tmp_path: Path) -> Path:
 
 
 def test_old_available_games(
-    transaction_file_directory: Path, old_available_games_file_directory: Path, tmp_path: Path
+    transaction_file_directory: Path,
+    old_available_games_file_directory: Path,
+    tmp_path: Path,
 ):
     output_file = tmp_path / "o.atf"
-    sqa.update_available_games(transaction_file_directory, old_available_games_file_directory, output_file)
+    sqa.update_available_games(
+        transaction_file_directory, old_available_games_file_directory, output_file
+    )
 
     updated_games_file = Path(__file__).parent.parent / "sqa" / "updated_games.txt"
-    assert output_file.read_text().splitlines() == updated_games_file.read_text().splitlines()
+    assert (
+        output_file.read_text().splitlines()
+        == updated_games_file.read_text().splitlines()
+    )
+
 
 @mark.xfail(raises=AssertionError)
 def test_add_available_games(
-    transaction_file_directory: Path, add_available_games_file_directory: Path, tmp_path: Path
+    transaction_file_directory: Path,
+    add_available_games_file_directory: Path,
+    tmp_path: Path,
 ):
     output_file = tmp_path / "o.atf"
-    sqa.update_available_games(transaction_file_directory, add_available_games_file_directory, output_file)
+    sqa.update_available_games(
+        transaction_file_directory, add_available_games_file_directory, output_file
+    )
 
     updated_games_file = Path(__file__).parent.parent / "sqa" / "updated_games.txt"
-    assert output_file.read_text().splitlines() == updated_games_file.read_text().splitlines()
+    assert (
+        output_file.read_text().splitlines()
+        == updated_games_file.read_text().splitlines()
+    )

@@ -44,8 +44,7 @@ def main():
     """
 
     # The folder that holds the transaction file from the previous day & it's updated files (games collection, games available, users available)
-    transaction_file_date = f"day_{sys.argv[1] if len(sys.argv) > 1 else 0}"
-    print(transaction_file_date)
+    transaction_file_date = int(sys.argv[1]) if len(sys.argv) > 1 else 0
 
     # The current running file.
     current_file: Path = Path(__file__)
@@ -60,38 +59,48 @@ def main():
     frontend_directory: Path = root_directory / "FrontEnd"
 
     # The directory the daily transaction files live in.
-    transaction_directory: Path = frontend_directory / "phase2" / "transactions"
+    transaction_directory: Path = (
+        frontend_directory
+        / "phase2"
+        / "transaction_days"
+        / f"day_{transaction_file_date}"
+    )
 
+    #
+    previous_day = (
+        frontend_directory
+        / "phase2"
+        / "transaction_days"
+        / f"day_{transaction_file_date}"
+    )
     # The available games file.
-    available_games_file: Path = frontend_directory / "phase2" / "data" / "games.txt"
+    available_games_file: Path = previous_day / "games.txt"
 
     # The current users file.
-    current_users_file: Path = frontend_directory / "phase2" / "data" / "users.txt"
+    current_users_file: Path = previous_day / "users.txt"
 
     # The games collection file.
-    games_collection_file: Path = (
-        frontend_directory / "phase2" / "data" / "collection.txt"
-    )
+    games_collection_file: Path = previous_day / "collection.txt"
+
+    transaction_days: Path = frontend_directory / "phase2" / "transaction_days"
 
     # The merged daily tansactions file.
     merged_daily_transactions_file: Path = (
-        current_directory / transaction_file_date / "daily_transactions.txt"
+        transaction_days / f"day_{transaction_file_date}" / "daily_transactions.txt"
     )
+
+    # This is the path for where to add the updated games, users, games collection txt files.
+    updated_day: Path = transaction_days / f"day_{transaction_file_date + 1}"
+    
 
     # The updated games file.
-    updated_games_file: Path = (
-        current_directory / transaction_file_date / "games.txt"
-    )
+    updated_games_file: Path = updated_day / "games.txt"
 
     # The updated users file.
-    updated_users_file: Path = (
-        current_directory / transaction_file_date / "users.txt"
-    )
+    updated_users_file: Path = updated_day / "users.txt"
 
     # The updated games collection file.
-    updated_collection_file: Path = (
-        current_directory / transaction_file_date / "collection.txt"
-    )
+    updated_collection_file: Path = updated_day / "collection.txt"
 
     # Merges all the daily transaction files from the previous day into a single transaction file.
     merge_daily_transaction_files(transaction_directory, merged_daily_transactions_file)

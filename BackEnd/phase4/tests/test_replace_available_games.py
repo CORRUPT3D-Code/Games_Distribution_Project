@@ -48,6 +48,7 @@ def old_available_games_file_directory(tmp_path: Path) -> Path:
     )
     return old_available_games_dir
 
+
 @fixture
 def replace_available_games_directory(tmp_path: Path) -> Path:
     replace_available_games_dir = tmp_path / "replace_available_games.txt"
@@ -65,22 +66,36 @@ def replace_available_games_directory(tmp_path: Path) -> Path:
     return replace_available_games_dir
 
 
-
 def test_old_available_games(
-    transaction_file_directory: Path, old_available_games_file_directory: Path, tmp_path: Path
+    transaction_file_directory: Path,
+    old_available_games_file_directory: Path,
+    tmp_path: Path,
 ):
     output_file = tmp_path / "o.atf"
-    sqa.update_available_games(transaction_file_directory, old_available_games_file_directory, output_file)
+    sqa.update_available_games(
+        transaction_file_directory, old_available_games_file_directory, output_file
+    )
 
     updated_games_file = Path(__file__).parent.parent / "sqa" / "updated_games.txt"
-    assert output_file.read_text().splitlines() == updated_games_file.read_text().splitlines()
+    assert (
+        output_file.read_text().splitlines()
+        == updated_games_file.read_text().splitlines()
+    )
+
 
 @mark.xfail(raises=AssertionError)
 def test_replace_available_games(
-    transaction_file_directory: Path, replace_available_games_directory: Path, tmp_path: Path
+    transaction_file_directory: Path,
+    replace_available_games_directory: Path,
+    tmp_path: Path,
 ):
     output_file = tmp_path / "o.atf"
-    sqa.update_available_games(transaction_file_directory, replace_available_games_directory, output_file)
+    sqa.update_available_games(
+        transaction_file_directory, replace_available_games_directory, output_file
+    )
 
     updated_games_file = Path(__file__).parent.parent / "sqa" / "updated_games.txt"
-    assert output_file.read_text().splitlines() == updated_games_file.read_text().splitlines()
+    assert (
+        output_file.read_text().splitlines()
+        == updated_games_file.read_text().splitlines()
+    )
