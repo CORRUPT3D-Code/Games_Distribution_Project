@@ -1,4 +1,4 @@
-import os
+import sys
 from pathlib import Path
 import random
 
@@ -10,7 +10,10 @@ current_file: Path = Path(__file__)
 # The current running file's directory.
 current_directory: Path = current_file.parent
 
-session_file_path: Path = current_directory.parent.parent / "phase2" / "transactions" / "session1.atf"
+# The session file path. Create it if it doesn't already exist.
+session_file_path: Path = current_directory.parent.parent / "phase2" / "transaction_days" / f"day_{sys.argv[1]}" / f"session_{sys.argv[2]}.atf"
+session_file_path.parent.mkdir(parents=True, exist_ok=True)
+session_file_path.touch()
 
 with session_file_path.open("a") as session_file:
     output_directories = list(filter(lambda fd: fd.is_dir(), current_directory.iterdir()))

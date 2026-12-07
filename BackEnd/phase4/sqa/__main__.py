@@ -45,6 +45,7 @@ def main():
 
     # The folder that holds the transaction file from the previous day & it's updated files (games collection, games available, users available)
     transaction_file_date = f"day_{sys.argv[1] if len(sys.argv) > 1 else 0}"
+    print(transaction_file_date)
 
     # The current running file.
     current_file: Path = Path(__file__)
