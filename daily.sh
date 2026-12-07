@@ -6,6 +6,7 @@ trap : SIGINT
 
 mkdir -p "./FrontEnd/phase2/transaction_days/day_$1"
 
+make -C ./FrontEnd/phase2
 ./FrontEnd/phase2/frontend ./FrontEnd/phase2/data/users.txt ./FrontEnd/phase2/data/games.txt ./FrontEnd/phase2/data/collection.txt "./FrontEnd/phase2/transaction_days/day_$1/session_1.atf"
 
 # Runs the Front end
